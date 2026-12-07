@@ -1,0 +1,7 @@
+# Your personal data never goes into git: it lives in your OneDrive folder.
+user_data/
+demo_data/
+.streamlit/secrets.toml
+__pycache__/
+*.pyc
+.venv/

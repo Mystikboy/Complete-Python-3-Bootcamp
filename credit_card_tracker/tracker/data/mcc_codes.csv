@@ -1,0 +1,922 @@
+mcc,description,range
+0742,Veterinary Services,Agricultural services
+0743,Wine producers,Agricultural services
+0744,Champagne producers,Agricultural services
+0763,Agricultural Co-operatives,Agricultural services
+0780,Landscaping and Horticultural Services,Agricultural services
+1520,General Contractors - Residential and Commercial,Contracted services
+1711,"Heating, Plumbing, and Air Conditioning Contractors",Contracted services
+1731,Electrical Contractors,Contracted services
+1740,"Masonry, Stonework, Tile Setting, Plastering and Insulation Contractors",Contracted services
+1750,Carpentry Contractors,Contracted services
+1761,"Roofing, Siding, and Sheet Metal Work Contractors",Contracted services
+1771,Concrete Work Contractors,Contracted services
+1799,Special Trade Contractors (Not Elsewhere Classified),Contracted services
+2741,Miscellaneous Publishing and Printing,Contracted services
+2791,"Typesetting, Plate Making and Related Services",Contracted services
+2842,"Specialty Cleaning, Polishing and Sanitation Preparations",Contracted services
+3000,UNITED AIRLINES,Airlines
+3001,AMERICAN AIRLINES,Airlines
+3002,PAN AMERICAN,Airlines
+3003,EUROFLY AIRLINES,Airlines
+3004,DRAGON AIRLINES,Airlines
+3005,BRITISH AIRWAYS,Airlines
+3006,JAPAN AIRLINES,Airlines
+3007,AIR FRANCE,Airlines
+3008,LUFTHANSA,Airlines
+3009,AIR CANADA,Airlines
+3010,KLM (ROYAL DUTCH AIRLINES),Airlines
+3011,AEROFLOT,Airlines
+3012,QANTAS,Airlines
+3013,ITA AIRWAYS (FORMERLY ALITALIA),Airlines
+3014,SAUDI ARABIAN AIRLINES,Airlines
+3015,SWISS INTERNATIONAL AIRLINES,Airlines
+3016,SAS,Airlines
+3017,SOUTH AFRICAN AIRWAYS,Airlines
+3018,VARIG (BRAZIL),Airlines
+3019,EASTERN AIRLINES,Airlines
+3020,AIR-INDIA,Airlines
+3021,AIR ALGERIE,Airlines
+3022,PHILIPPINE AIRLINES,Airlines
+3023,MEXICANA,Airlines
+3024,PAKISTAN INTERNATIONAL,Airlines
+3025,AIR NEW ZEALAND,Airlines
+3026,EMIRATES AIRLINES,Airlines
+3027,UTA/INTERAIR,Airlines
+3028,AIR MALTA,Airlines
+3029,SN BRUSSELS AIRLINES,Airlines
+3030,AEROLINEAS ARGENTINAS,Airlines
+3031,OLYMPIC AIRWAYS,Airlines
+3032,EL AL,Airlines
+3033,ANSETT AIRLINES,Airlines
+3034,ETIHAD AIRWAYS,Airlines
+3035,TAP (PORTUGAL),Airlines
+3036,VASP (BRAZIL),Airlines
+3037,EGYPTAIR,Airlines
+3038,KUWAIT AIRWAYS,Airlines
+3039,AVIANCA,Airlines
+3040,GULF AIR (BAHRAIN),Airlines
+3041,BALKAN-BULGARIAN AIRLINES,Airlines
+3042,FINNAIR,Airlines
+3043,AER LINGUS,Airlines
+3044,AIR LANKA,Airlines
+3045,NIGERIA AIRWAYS,Airlines
+3046,CRUZEIRO DO SUL (BRAZIL),Airlines
+3047,TURKISH AIRLINES,Airlines
+3048,ROYAL AIR MAROC,Airlines
+3049,TUNIS AIR,Airlines
+3050,ICELANDAIR,Airlines
+3051,AUSTRIAN AIRLINES,Airlines
+3052,LAN AIRLINES,Airlines
+3053,AVIACO (SPAIN),Airlines
+3054,LADECO (CHILE),Airlines
+3055,LAB (BOLIVIA),Airlines
+3056,JET AIRWAYS,Airlines
+3057,VIRGIN AMERICA,Airlines
+3058,DELTA,Airlines
+3059,DBA AIRLINES,Airlines
+3060,NORTHWEST,Airlines
+3061,CONTINENTAL,Airlines
+3062,HAPAG-LLOYD EXPRESS AIRLINES,Airlines
+3063,US AIRWAYS,Airlines
+3064,ADRIA AIRWAYS,Airlines
+3065,AIRINTER,Airlines
+3066,SOUTHWEST,Airlines
+3067,VANGUARD AIRLINES,Airlines
+3068,AIR ASTANA,Airlines
+3069,SUN COUNTRY AIRLINES,Airlines
+3070,FLYDUBAI,Airlines
+3071,AIR BRITISH COLUMBIA,Airlines
+3072,CEBU PACIFIC AIRLINES,Airlines
+3075,SINGAPORE AIRLINES,Airlines
+3076,AEROMEXICO,Airlines
+3077,THAI AIRWAYS,Airlines
+3078,CHINA AIRLINES,Airlines
+3079,JETSTAR AIRWAYS,Airlines
+3080,SWOOP INC,Airlines
+3081,XIAMEN AIRLINES,Airlines
+3082,KOREAN AIRLINES,Airlines
+3083,AIR AFRIQUE,Airlines
+3084,EVA AIRWAYS,Airlines
+3085,MIDWEST EXPRESS AIRLINES,Airlines
+3086,CARNIVAL AIRLINES,Airlines
+3087,METRO AIRLINES,Airlines
+3088,CROATIA AIRLINES,Airlines
+3089,TRANSAERO,Airlines
+3090,UNI AIRWAYS CORPORATION,Airlines
+3094,ZAMBIA AIRWAYS,Airlines
+3096,AIR ZIMBABWE,Airlines
+3097,SPANAIR,Airlines
+3098,ASIANA AIRLINES,Airlines
+3099,CATHAY PACIFIC,Airlines
+3100,MALAYSIAN AIRLINE SYSTEM,Airlines
+3102,IBERIA,Airlines
+3103,GARUDA (INDONESIA),Airlines
+3106,BRAATHENS S.A.F.E. (NORWAY),Airlines
+3110,WINGS AIRWAYS,Airlines
+3111,BRITISH MIDLAND,Airlines
+3112,WINDWARD ISLAND,Airlines
+3115,TOWER AIR,Airlines
+3117,VIASA,Airlines
+3118,VALLEY AIRLINES,Airlines
+3125,TAN,Airlines
+3126,TALAIR,Airlines
+3127,TACA INTERNATIONAL,Airlines
+3129,SURINAM AIRWAYS,Airlines
+3130,SUNWORLD INTERNATIONAL,Airlines
+3131,VLM AIRLINES,Airlines
+3132,FRONTIER AIRLINES,Airlines
+3133,SUNBELT AIRLINES,Airlines
+3135,SUDAN AIRWAYS,Airlines
+3136,QATAR AIRWAYS,Airlines
+3137,SINGLETON,Airlines
+3138,SIMMONS AIRLINES,Airlines
+3143,SCENIC AIRLINES,Airlines
+3144,VIRGIN ATLANTIC,Airlines
+3145,SAN JUAN AIRLINES,Airlines
+3146,LUXAIR,Airlines
+3148,AIR LITTORAL SA,Airlines
+3151,AIR ZAIRE,Airlines
+3154,PRINCEVILLE,Airlines
+3156,GO FLY LTD,Airlines
+3159,PBA,Airlines
+3161,ALL NIPPON AIRWAYS,Airlines
+3164,NORONTAIR,Airlines
+3165,NEW YORK HELICOPTER,Airlines
+3167,AEROCONTINENTE,Airlines
+3170,MOUNT COOK,Airlines
+3171,CANADIAN AIRLINES INTERNATIONAL,Airlines
+3172,NATIONAIR,Airlines
+3174,JETBLUE AIRWAYS,Airlines
+3175,MIDDLE EAST AIR,Airlines
+3176,METROFLIGHT AIRLINES,Airlines
+3177,AIRTRAN AIRWAYS,Airlines
+3178,MESA AIR,Airlines
+3180,WESTJET AIRLINES,Airlines
+3181,MALEV,Airlines
+3182,LOT (POLAND),Airlines
+3183,OMAN AVIATION SERVICES,Airlines
+3184,LIAT,Airlines
+3185,LAV (VENEZUELA),Airlines
+3186,LAP (PARAGUAY),Airlines
+3187,LACSA (COSTA RICA),Airlines
+3188,VIRGIN EXPRESS,Airlines
+3190,JUGOSLAV AIR,Airlines
+3191,ISLAND AIRLINES,Airlines
+3193,INDIAN AIRLINES,Airlines
+3196,HAWAIIAN AIR,Airlines
+3197,HAVASU AIRLINES,Airlines
+3200,GUYANA AIRWAYS,Airlines
+3203,GOLDEN PACIFIC AIR,Airlines
+3204,FREEDOM AIR,Airlines
+3206,CHINA EASTERN AIRLINES,Airlines
+3211,NORWEGIAN AIR SHUTTLE,Airlines
+3212,DOMINICANA,Airlines
+3213,BRAATHENS REGIONAL AIRLINES,Airlines
+3215,DAN AIR SERVICES,Airlines
+3216,CUMBERLAND AIRLINES,Airlines
+3217,CSA,Airlines
+3218,CROWN AIR,Airlines
+3219,COPA,Airlines
+3220,COMPANIA FAUCETT,Airlines
+3221,TRANSPORTES AEROS MILITARES ECUATORIANOS,Airlines
+3222,COMMAND AIRWAYS,Airlines
+3223,COMAIR,Airlines
+3226,SKYWAYS AIR,Airlines
+3228,CAYMAN AIRWAYS,Airlines
+3229,SAETA - SOCIAEDAD ECUATORIANOS DE TRANSPORTES AEREOS,Airlines
+3231,SAHSA - SERVICIO AEREO DE HONDURAS,Airlines
+3233,CAPITOL AIR,Airlines
+3234,CARIBBEAN AIRLINES,Airlines
+3235,BROCKWAY AIR,Airlines
+3236,AIR ARABIA AIRLINE,Airlines
+3238,BEMIDJI AIRLINES,Airlines
+3239,BAR HARBOR AIRLINES,Airlines
+3240,BAHAMASAIR,Airlines
+3241,AVIATECA (GUATEMALA),Airlines
+3242,AVENSA,Airlines
+3243,AUSTRIAN AIR SERVICE,Airlines
+3245,EASYJET AIRLINES,Airlines
+3246,RYANAIR,Airlines
+3247,GOL AIRLINES,Airlines
+3248,TAM AIRLINES,Airlines
+3251,ALOHA AIRLINES,Airlines
+3252,ALM,Airlines
+3253,America West,Airlines
+3254,US AIR SHUTTLE,Airlines
+3256,ALASKA AIRLINES,Airlines
+3259,AMERICAN TRANS AIR,Airlines
+3260,SPIRIT AIRLINES,Airlines
+3261,AIR CHINA,Airlines
+3262,"RENO AIR, INC.",Airlines
+3263,AERO SERVICO CARABOBO,Airlines
+3266,AIR SEYCHELLES,Airlines
+3267,AIR PANAMA,Airlines
+3280,AIR JAMAICA,Airlines
+3282,AIR DJIBOUTI,Airlines
+3284,AERO VIRGIN ISLANDS,Airlines
+3285,AEROPERU,Airlines
+3286,AEROLINEAS NICARAGUENSIS,Airlines
+3287,AERO COACH AVIATION,Airlines
+3292,CYPRUS AIRWAYS,Airlines
+3293,ECUATORIANA,Airlines
+3294,ETHIOPIAN AIRLINES,Airlines
+3295,KENYA AIRWAYS,Airlines
+3296,AIR BERLIN,Airlines
+3297,TAROM ROMANIAN AIR TRANSPORT,Airlines
+3298,AIR MAURITIUS,Airlines
+3299,WIDEROE'S FLYVESELSKAP,Airlines
+3300,AZUL AIR,Airlines
+3301,WIZZ AIR,Airlines
+3302,FLYBE LTD,Airlines
+3303,TIGERAIR,Airlines
+3308,CHINA SOUTHERN AIRLINES,Airlines
+3351,AFFILIATED AUTO RENTAL,Car rental agencies
+3352,AMERICAN INTL RENT-A-CAR,Car rental agencies
+3353,BROOKS RENT-A-CAR,Car rental agencies
+3354,ACTION AUTO RENTAL,Car rental agencies
+3355,SIXT CAR RENTAL,Car rental agencies
+3357,HERTZ,Car rental agencies
+3359,PAYLESS CAR RENTAL,Car rental agencies
+3360,SNAPPY CAR RENTAL,Car rental agencies
+3361,AIRWAYS RENT-A-CAR,Car rental agencies
+3362,ALTRA AUTO RENTAL,Car rental agencies
+3364,AGENCY RENT-A-CAR,Car rental agencies
+3366,BUDGET RENT-A-CAR,Car rental agencies
+3368,HOLIDAY RENT-A-CAR,Car rental agencies
+3370,RENT-A-WRECK,Car rental agencies
+3374,ACCENT RENT-A-CAR,Car rental agencies
+3376,AJAX RENT-A-CAR,Car rental agencies
+3380,TRIANGLE RENT-A-CAR,Car rental agencies
+3381,EUROP CAR,Car rental agencies
+3385,TROPICAL RENT-A-CAR,Car rental agencies
+3386,SHOWCASE RENTAL CARS,Car rental agencies
+3387,ALAMO RENT-A-CAR,Car rental agencies
+3388,MERCHANTS RENT-A-CAR,Car rental agencies
+3389,AVIS RENT-A-CAR,Car rental agencies
+3390,DOLLAR RENT-A-CAR,Car rental agencies
+3391,EUROPE BY CAR,Car rental agencies
+3393,NATIONAL CAR RENTAL,Car rental agencies
+3394,KEMWELL GROUP RENT-A-CAR,Car rental agencies
+3395,THRIFTY CAR RENTAL,Car rental agencies
+3396,TILDEN RENT-A-CAR,Car rental agencies
+3398,ECONO-CAR RENT-A-CAR,Car rental agencies
+3400,AUTO HOST CAR RENTALS,Car rental agencies
+3405,ENTERPRISE RENT-A-CAR,Car rental agencies
+3409,GENERAL RENT-A-CAR,Car rental agencies
+3412,A-1 RENT-A-CAR,Car rental agencies
+3414,GODFREY NATL RENT-A-CAR,Car rental agencies
+3420,ANSA INTL RENT-A-CAR,Car rental agencies
+3421,ALLSTATE RENT-A-CAR,Car rental agencies
+3423,AVCAR RENT-A-CAR,Car rental agencies
+3425,AUTOMATE RENT-A-CAR,Car rental agencies
+3427,AVON RENT-A-CAR,Car rental agencies
+3428,CAREY RENT-A-CAR,Car rental agencies
+3429,INSURANCE RENT-A-CAR,Car rental agencies
+3430,MAJOR RENT-A-CAR,Car rental agencies
+3431,REPLACEMENT RENT-A-CAR,Car rental agencies
+3432,RESERVE RENT-A-CAR,Car rental agencies
+3433,UGLY DUCKLING RENT-A-CAR,Car rental agencies
+3434,USA RENT-A-CAR,Car rental agencies
+3435,VALUE RENT-A-CAR,Car rental agencies
+3436,AUTOHANSA RENT-A-CAR,Car rental agencies
+3437,CITE RENT-A-CAR,Car rental agencies
+3438,INTERENT RENT-A-CAR,Car rental agencies
+3439,MILLEVILLE RENT-A-CAR,Car rental agencies
+3441,ADVANTAGE RENT-A-CAR,Car rental agencies
+3501,HOLIDAY INNS,"Lodging (hotels, motels, resorts)"
+3502,BEST WESTERN HOTELS,"Lodging (hotels, motels, resorts)"
+3503,SHERATON,"Lodging (hotels, motels, resorts)"
+3504,HILTON HOTELS,"Lodging (hotels, motels, resorts)"
+3505,FORTE HOTELS,"Lodging (hotels, motels, resorts)"
+3506,GOLDEN TULIP HOTELS,"Lodging (hotels, motels, resorts)"
+3507,FRIENDSHIP INNS,"Lodging (hotels, motels, resorts)"
+3508,QUALITY INNS,"Lodging (hotels, motels, resorts)"
+3509,MARRIOTT,"Lodging (hotels, motels, resorts)"
+3510,DAYS INNS,"Lodging (hotels, motels, resorts)"
+3511,ARABELLA HOTELS,"Lodging (hotels, motels, resorts)"
+3512,INTER-CONTINENTAL HOTELS,"Lodging (hotels, motels, resorts)"
+3513,WESTIN,"Lodging (hotels, motels, resorts)"
+3514,AMERISUITES,"Lodging (hotels, motels, resorts)"
+3515,RODEWAY INNS,"Lodging (hotels, motels, resorts)"
+3516,LA QUINTA INN AND SUITES,"Lodging (hotels, motels, resorts)"
+3517,AMERICANA HOTELS,"Lodging (hotels, motels, resorts)"
+3518,SOL HOTELS,"Lodging (hotels, motels, resorts)"
+3519,PULLMAN INTERNATIONAL HOTELS,"Lodging (hotels, motels, resorts)"
+3520,MERIDIEN HOTELS,"Lodging (hotels, motels, resorts)"
+3521,ROYAL LAHAINA RESORTS,"Lodging (hotels, motels, resorts)"
+3522,TOKYO HOTEL,"Lodging (hotels, motels, resorts)"
+3523,PENINSULA HOTEL,"Lodging (hotels, motels, resorts)"
+3524,WELCOMGROUP HOTELS,"Lodging (hotels, motels, resorts)"
+3525,DUNFEY HOTELS,"Lodging (hotels, motels, resorts)"
+3526,PRINCE HOTELS,"Lodging (hotels, motels, resorts)"
+3527,DOWNTOWNER-PASSPORT HOTEL,"Lodging (hotels, motels, resorts)"
+3528,RED LION INNS,"Lodging (hotels, motels, resorts)"
+3529,CP HOTELS,"Lodging (hotels, motels, resorts)"
+3530,RENAISSANCE HOTELS,"Lodging (hotels, motels, resorts)"
+3531,KAUAI COCONUT BEACH RESORT,"Lodging (hotels, motels, resorts)"
+3532,ROYAL KONA RESORT,"Lodging (hotels, motels, resorts)"
+3533,HOTEL IBIS,"Lodging (hotels, motels, resorts)"
+3534,SOUTHERN PACIFIC HOTELS,"Lodging (hotels, motels, resorts)"
+3535,HILTON INTERNATIONALS,"Lodging (hotels, motels, resorts)"
+3536,AMFAC HOTELS,"Lodging (hotels, motels, resorts)"
+3537,ANA HOTEL,"Lodging (hotels, motels, resorts)"
+3538,CONCORDE HOTELS,"Lodging (hotels, motels, resorts)"
+3539,SUMMERFIELD SUITES HOTELS,"Lodging (hotels, motels, resorts)"
+3540,IBEROTEL HOTELS,"Lodging (hotels, motels, resorts)"
+3541,HOTEL OKURA,"Lodging (hotels, motels, resorts)"
+3542,ROYAL HOTELS,"Lodging (hotels, motels, resorts)"
+3543,FOUR SEASONS HOTELS,"Lodging (hotels, motels, resorts)"
+3544,CIGA HOTELS,"Lodging (hotels, motels, resorts)"
+3545,SHANGRI-LA INTERNATIONAL,"Lodging (hotels, motels, resorts)"
+3546,HOTEL SIERRA,"Lodging (hotels, motels, resorts)"
+3547,Breakers Resort,"Lodging (hotels, motels, resorts)"
+3548,HOTELES MELIA,"Lodging (hotels, motels, resorts)"
+3549,AUBERGE DES GOVERNEURS,"Lodging (hotels, motels, resorts)"
+3550,REGAL 8 INNS,"Lodging (hotels, motels, resorts)"
+3551,MIRAGE HOTEL AND CASINO,"Lodging (hotels, motels, resorts)"
+3552,COAST HOTELS,"Lodging (hotels, motels, resorts)"
+3553,PARK INNS INTERNATIONAL,"Lodging (hotels, motels, resorts)"
+3554,PINEHURST RESORT,"Lodging (hotels, motels, resorts)"
+3555,TREASURE ISLAND HOTEL AND CASINO,"Lodging (hotels, motels, resorts)"
+3556,BARTON CREEK RESORT,"Lodging (hotels, motels, resorts)"
+3557,MANHATTAN EAST SUITE HOTELS,"Lodging (hotels, motels, resorts)"
+3558,JOLLY HOTELS,"Lodging (hotels, motels, resorts)"
+3559,CANDLEWOOD SUITES,"Lodging (hotels, motels, resorts)"
+3560,ALADDIN RESORT AND CASINO,"Lodging (hotels, motels, resorts)"
+3561,GOLDEN NUGGET,"Lodging (hotels, motels, resorts)"
+3562,COMFORT INNS,"Lodging (hotels, motels, resorts)"
+3563,JOURNEY'S END MOTELS,"Lodging (hotels, motels, resorts)"
+3564,SAM'S TOWN HOTEL AND CASINO,"Lodging (hotels, motels, resorts)"
+3565,RELAX INNS,"Lodging (hotels, motels, resorts)"
+3566,GARDEN PLACE HOTEL,"Lodging (hotels, motels, resorts)"
+3567,SOHO GRAND HOTEL,"Lodging (hotels, motels, resorts)"
+3568,LADBROKE HOTELS,"Lodging (hotels, motels, resorts)"
+3569,TRIBECA GRAND HOTEL,"Lodging (hotels, motels, resorts)"
+3570,FORUM HOTELS,"Lodging (hotels, motels, resorts)"
+3571,GRAND WAILEA RESORT,"Lodging (hotels, motels, resorts)"
+3572,MIYAKO HOTELS,"Lodging (hotels, motels, resorts)"
+3573,SANDMAN HOTELS,"Lodging (hotels, motels, resorts)"
+3574,VENTURE INNS,"Lodging (hotels, motels, resorts)"
+3575,VAGABOND HOTELS,"Lodging (hotels, motels, resorts)"
+3576,LA QUINTA RESORT,"Lodging (hotels, motels, resorts)"
+3577,MANDARIN ORIENTAL HOTEL,"Lodging (hotels, motels, resorts)"
+3578,FRANKENMUTH BAVARIAN,"Lodging (hotels, motels, resorts)"
+3579,HOTEL MERCURE,"Lodging (hotels, motels, resorts)"
+3580,HOTEL DEL CORONADO,"Lodging (hotels, motels, resorts)"
+3581,DELTA HOTEL,"Lodging (hotels, motels, resorts)"
+3582,CALIFORNIA HOTEL AND CASINO,"Lodging (hotels, motels, resorts)"
+3583,RADISSON BLU,"Lodging (hotels, motels, resorts)"
+3584,PRINCESS HOTELS INTERNATIONAL,"Lodging (hotels, motels, resorts)"
+3585,HUNGAR HOTELS,"Lodging (hotels, motels, resorts)"
+3586,SOKOS HOTELS,"Lodging (hotels, motels, resorts)"
+3587,DORAL HOTELS,"Lodging (hotels, motels, resorts)"
+3588,HELMSLEY HOTELS,"Lodging (hotels, motels, resorts)"
+3589,DORAL GOLF RESORT,"Lodging (hotels, motels, resorts)"
+3590,FAIRMONT HOTELS,"Lodging (hotels, motels, resorts)"
+3591,SONESTA HOTELS,"Lodging (hotels, motels, resorts)"
+3592,OMNI HOTELS,"Lodging (hotels, motels, resorts)"
+3593,CUNARD HOTELS,"Lodging (hotels, motels, resorts)"
+3594,ARIZONA BILTMORE,"Lodging (hotels, motels, resorts)"
+3595,HOSPITALITY INNS,"Lodging (hotels, motels, resorts)"
+3596,WYNN LAS VEGAS,"Lodging (hotels, motels, resorts)"
+3597,RIVERSIDE RESORT HOTEL AND CASINO,"Lodging (hotels, motels, resorts)"
+3598,REGENT INTERNATIONAL HOTELS,"Lodging (hotels, motels, resorts)"
+3599,PANNONIA HOTELS,"Lodging (hotels, motels, resorts)"
+3600,SADDLEBROOK RESORT TAMPA,"Lodging (hotels, motels, resorts)"
+3601,TRADEWINDS RESORTS,"Lodging (hotels, motels, resorts)"
+3602,HUDSON HOTEL,"Lodging (hotels, motels, resorts)"
+3603,NOAH'S HOTELS,"Lodging (hotels, motels, resorts)"
+3604,HILTON GARDEN INN,"Lodging (hotels, motels, resorts)"
+3605,Jurys Doyle Hotel Group,"Lodging (hotels, motels, resorts)"
+3606,Jefferson Hotel,"Lodging (hotels, motels, resorts)"
+3607,FONTAINEBLEAU RESORTS,"Lodging (hotels, motels, resorts)"
+3608,GAYLORD OPRYLAND,"Lodging (hotels, motels, resorts)"
+3609,GAYLORD PALMS,"Lodging (hotels, motels, resorts)"
+3610,Gaylord Texan,"Lodging (hotels, motels, resorts)"
+3611,C MON INN,"Lodging (hotels, motels, resorts)"
+3612,MOEVENPICK HOTELS,"Lodging (hotels, motels, resorts)"
+3613,MICROTEL INNS & SUITES,"Lodging (hotels, motels, resorts)"
+3614,AMERICINN,"Lodging (hotels, motels, resorts)"
+3615,TRAVELODGE,"Lodging (hotels, motels, resorts)"
+3616,Hermitage Hotel,"Lodging (hotels, motels, resorts)"
+3617,AMERICA'S BEST VALUE INN,"Lodging (hotels, motels, resorts)"
+3618,GREAT WOLF,"Lodging (hotels, motels, resorts)"
+3619,ALOFT,"Lodging (hotels, motels, resorts)"
+3620,BINION'S HORSESHOE CLUB,"Lodging (hotels, motels, resorts)"
+3621,EXTENDED STAY,"Lodging (hotels, motels, resorts)"
+3622,MERLIN HOTELS,"Lodging (hotels, motels, resorts)"
+3623,DORINT HOTELS,"Lodging (hotels, motels, resorts)"
+3624,LADY LUCK HOTEL AND CASINO,"Lodging (hotels, motels, resorts)"
+3625,HOTEL UNIVERSALE,"Lodging (hotels, motels, resorts)"
+3626,STUDIO PLUS,"Lodging (hotels, motels, resorts)"
+3627,EXTENDED STAY AMERICA,"Lodging (hotels, motels, resorts)"
+3628,EXCALIBUR HOTEL AND CASINO,"Lodging (hotels, motels, resorts)"
+3629,DAN HOTELS,"Lodging (hotels, motels, resorts)"
+3630,TOKYU HOTELS,"Lodging (hotels, motels, resorts)"
+3631,SLEEP INN,"Lodging (hotels, motels, resorts)"
+3632,THE PHOENICIAN,"Lodging (hotels, motels, resorts)"
+3633,RANK HOTELS,"Lodging (hotels, motels, resorts)"
+3634,SWISSOTEL,"Lodging (hotels, motels, resorts)"
+3635,RESO HOTELS,"Lodging (hotels, motels, resorts)"
+3636,SAROVA HOTELS,"Lodging (hotels, motels, resorts)"
+3637,RAMADA INNS,"Lodging (hotels, motels, resorts)"
+3638,HOWARD JOHNSON,"Lodging (hotels, motels, resorts)"
+3639,MOUNT CHARLOTTE THISTLE,"Lodging (hotels, motels, resorts)"
+3640,HYATT HOTELS,"Lodging (hotels, motels, resorts)"
+3641,SOFITEL HOTELS,"Lodging (hotels, motels, resorts)"
+3642,NOVOTEL HOTELS,"Lodging (hotels, motels, resorts)"
+3643,STEIGENBERGER HOTELS,"Lodging (hotels, motels, resorts)"
+3644,ECONO LODGES,"Lodging (hotels, motels, resorts)"
+3645,QUEENS MOAT HOUSES,"Lodging (hotels, motels, resorts)"
+3646,SWALLOW HOTELS,"Lodging (hotels, motels, resorts)"
+3647,HUSA HOTELS,"Lodging (hotels, motels, resorts)"
+3648,DE VERE HOTELS,"Lodging (hotels, motels, resorts)"
+3649,RADISSON HOTELS,"Lodging (hotels, motels, resorts)"
+3650,RED ROOF INNS,"Lodging (hotels, motels, resorts)"
+3651,IMPERIAL LONDON HOTEL,"Lodging (hotels, motels, resorts)"
+3652,EMBASSY HOTELS,"Lodging (hotels, motels, resorts)"
+3653,PENTA HOTELS,"Lodging (hotels, motels, resorts)"
+3654,LOEWS HOTELS,"Lodging (hotels, motels, resorts)"
+3655,SCANDIC HOTELS,"Lodging (hotels, motels, resorts)"
+3656,SARA HOTELS,"Lodging (hotels, motels, resorts)"
+3657,OBEROI HOTELS,"Lodging (hotels, motels, resorts)"
+3658,NEW OTANI HOTELS,"Lodging (hotels, motels, resorts)"
+3659,TAJ HOTELS INTERNATIONAL,"Lodging (hotels, motels, resorts)"
+3660,KNIGHTS INNS,"Lodging (hotels, motels, resorts)"
+3661,METROPOLE HOTELS,"Lodging (hotels, motels, resorts)"
+3662,CIRCUS CIRCUS HOTEL AND CASINO,"Lodging (hotels, motels, resorts)"
+3663,HOTELES EL PRESIDENTE,"Lodging (hotels, motels, resorts)"
+3664,FLAG INN,"Lodging (hotels, motels, resorts)"
+3665,HAMPTON INNS,"Lodging (hotels, motels, resorts)"
+3666,STAKIS HOTELS,"Lodging (hotels, motels, resorts)"
+3667,LUXOR HOTEL AND CASINO,"Lodging (hotels, motels, resorts)"
+3668,MARITIM HOTELS,"Lodging (hotels, motels, resorts)"
+3669,ELDORADO HOTEL AND CASINO,"Lodging (hotels, motels, resorts)"
+3670,ARCADE HOTELS,"Lodging (hotels, motels, resorts)"
+3671,ARCTIA HOTELS,"Lodging (hotels, motels, resorts)"
+3672,CAMPANILE HOTELS,"Lodging (hotels, motels, resorts)"
+3673,IBUSZ HOTELS,"Lodging (hotels, motels, resorts)"
+3674,RANTASIPI HOTELS,"Lodging (hotels, motels, resorts)"
+3675,INTERHOTEL CEDOK,"Lodging (hotels, motels, resorts)"
+3676,MONTE CARLO HOTEL AND CASINO,"Lodging (hotels, motels, resorts)"
+3677,CLIMAT DE FRANCE HOTELS,"Lodging (hotels, motels, resorts)"
+3678,CUMULUS HOTELS,"Lodging (hotels, motels, resorts)"
+3679,SILVER LEGACY HOTEL AND CASINO,"Lodging (hotels, motels, resorts)"
+3680,HOTEIS OTHAN,"Lodging (hotels, motels, resorts)"
+3681,ADAMS MARK HOTELS,"Lodging (hotels, motels, resorts)"
+3682,SAHARA HOTEL AND CASINO,"Lodging (hotels, motels, resorts)"
+3683,BRADBURY SUITES,"Lodging (hotels, motels, resorts)"
+3684,BUDGET HOST INNS,"Lodging (hotels, motels, resorts)"
+3685,BUDGETEL INNS,"Lodging (hotels, motels, resorts)"
+3686,SUSSE CHALET,"Lodging (hotels, motels, resorts)"
+3687,CLARION HOTELS,"Lodging (hotels, motels, resorts)"
+3688,COMPRI HOTELS,"Lodging (hotels, motels, resorts)"
+3689,CONSORT HOTELS,"Lodging (hotels, motels, resorts)"
+3690,COURTYARD BY MARRIOTT,"Lodging (hotels, motels, resorts)"
+3691,DILLON INNS,"Lodging (hotels, motels, resorts)"
+3692,DOUBLETREE HOTELS,"Lodging (hotels, motels, resorts)"
+3693,DRURY INNS,"Lodging (hotels, motels, resorts)"
+3694,ECONOMY INNS OF AMERICA,"Lodging (hotels, motels, resorts)"
+3695,EMBASSY SUITES,"Lodging (hotels, motels, resorts)"
+3696,EXEL INNS,"Lodging (hotels, motels, resorts)"
+3697,FAIRFIELD HOTELS,"Lodging (hotels, motels, resorts)"
+3698,HARLEY HOTELS,"Lodging (hotels, motels, resorts)"
+3699,MIDWAY MOTOR LODGE,"Lodging (hotels, motels, resorts)"
+3700,MOTEL 6,"Lodging (hotels, motels, resorts)"
+3701,LA MANSION DEL RIO,"Lodging (hotels, motels, resorts)"
+3702,THE REGISTRY HOTELS,"Lodging (hotels, motels, resorts)"
+3703,RESIDENCE INNS,"Lodging (hotels, motels, resorts)"
+3704,ROYCE HOTELS,"Lodging (hotels, motels, resorts)"
+3705,SANDMAN INNS,"Lodging (hotels, motels, resorts)"
+3706,SHILO INNS,"Lodging (hotels, motels, resorts)"
+3707,SHONEY'S INNS,"Lodging (hotels, motels, resorts)"
+3708,VIRGIN RIVER HOTEL AND CASINO,"Lodging (hotels, motels, resorts)"
+3709,SUPER 8 MOTELS,"Lodging (hotels, motels, resorts)"
+3710,THE RITZ-CARLTON,"Lodging (hotels, motels, resorts)"
+3711,FLAG INNS (AUSTRALIA),"Lodging (hotels, motels, resorts)"
+3712,BUFFALO BILL'S HOTEL AND CASINO,"Lodging (hotels, motels, resorts)"
+3713,QUALITY PACIFIC HOTEL,"Lodging (hotels, motels, resorts)"
+3714,FOUR SEASONS HOTEL (AUSTRALIA),"Lodging (hotels, motels, resorts)"
+3715,FAIRFIELD INN,"Lodging (hotels, motels, resorts)"
+3716,CARLTON HOTELS,"Lodging (hotels, motels, resorts)"
+3717,CITY LODGE HOTELS,"Lodging (hotels, motels, resorts)"
+3718,KAROS HOTELS,"Lodging (hotels, motels, resorts)"
+3719,PROTEA HOTELS,"Lodging (hotels, motels, resorts)"
+3720,SOUTHERN SUN HOTELS,"Lodging (hotels, motels, resorts)"
+3721,HILTON CONRAD,"Lodging (hotels, motels, resorts)"
+3722,WYNDHAM,"Lodging (hotels, motels, resorts)"
+3723,RICA HOTELS,"Lodging (hotels, motels, resorts)"
+3724,INTER NOR HOTELS,"Lodging (hotels, motels, resorts)"
+3725,SEA PINES RESORT,"Lodging (hotels, motels, resorts)"
+3726,RIO SUITES,"Lodging (hotels, motels, resorts)"
+3727,BROADMOOR HOTEL,"Lodging (hotels, motels, resorts)"
+3728,BALLY'S HOTEL AND CASINO,"Lodging (hotels, motels, resorts)"
+3729,JOHN ASCUAGA'S NUGGET,"Lodging (hotels, motels, resorts)"
+3730,MGM GRAND HOTEL,"Lodging (hotels, motels, resorts)"
+3731,HARRAH'S HOTELS AND CASINOS,"Lodging (hotels, motels, resorts)"
+3732,OPRYLAND HOTEL,"Lodging (hotels, motels, resorts)"
+3733,Boca Raton Resort,"Lodging (hotels, motels, resorts)"
+3734,HARVEY/BRISTOL HOTELS,"Lodging (hotels, motels, resorts)"
+3735,MASTERS ECONOMY INNS,"Lodging (hotels, motels, resorts)"
+3736,COLORADO BELLE/EDGEWATER RESORT,"Lodging (hotels, motels, resorts)"
+3737,RIVIERA HOTEL AND CASINO,"Lodging (hotels, motels, resorts)"
+3738,TROPICANA RESORT & CASINO,"Lodging (hotels, motels, resorts)"
+3739,WOODSIDE HOTELS & RESORTS,"Lodging (hotels, motels, resorts)"
+3740,TOWNEPLACE SUITES,"Lodging (hotels, motels, resorts)"
+3741,MILLENNIUM HOTELS,"Lodging (hotels, motels, resorts)"
+3742,CLUB MED,"Lodging (hotels, motels, resorts)"
+3743,BILTMORE HOTEL & SUITES,"Lodging (hotels, motels, resorts)"
+3744,CAREFREE RESORTS,"Lodging (hotels, motels, resorts)"
+3745,ST. REGIS HOTEL,"Lodging (hotels, motels, resorts)"
+3746,THE ELIOT HOTEL,"Lodging (hotels, motels, resorts)"
+3747,CLUBCORP/CLUBRESORTS,"Lodging (hotels, motels, resorts)"
+3748,WELLESLEY INNS,"Lodging (hotels, motels, resorts)"
+3749,THE BEVERLY HILLS HOTEL,"Lodging (hotels, motels, resorts)"
+3750,CROWNE PLAZA HOTELS,"Lodging (hotels, motels, resorts)"
+3751,HOMEWOOD SUITES,"Lodging (hotels, motels, resorts)"
+3752,PEABODY HOTELS,"Lodging (hotels, motels, resorts)"
+3753,GREENBRIAR RESORTS,"Lodging (hotels, motels, resorts)"
+3754,AMELIA ISLAND PLANTATION,"Lodging (hotels, motels, resorts)"
+3755,THE HOMESTEAD,"Lodging (hotels, motels, resorts)"
+3756,TOYOKO INN,"Lodging (hotels, motels, resorts)"
+3757,CANYON RANCH,"Lodging (hotels, motels, resorts)"
+3758,KAHALA MANDARIN ORIENTAL HOTEL,"Lodging (hotels, motels, resorts)"
+3759,THE ORCHID AT MAUNA LANI,"Lodging (hotels, motels, resorts)"
+3760,HALEKULANI HOTEL/WAIKIKI PARC,"Lodging (hotels, motels, resorts)"
+3761,PRIMADONNA HOTEL AND CASINO,"Lodging (hotels, motels, resorts)"
+3762,WHISKEY PETE'S HOTEL AND CASINO,"Lodging (hotels, motels, resorts)"
+3763,CHATEAU ELAN WINERY AND RESORT,"Lodging (hotels, motels, resorts)"
+3764,BEAU RIVAGE HOTEL AND CASINO,"Lodging (hotels, motels, resorts)"
+3765,BELLAGIO,"Lodging (hotels, motels, resorts)"
+3766,FREMONT HOTEL AND CASINO,"Lodging (hotels, motels, resorts)"
+3767,MAIN STREET STATION HOTEL AND CASINO,"Lodging (hotels, motels, resorts)"
+3768,SILVER STAR HOTEL AND CASINO,"Lodging (hotels, motels, resorts)"
+3769,STRATOSPHERE HOTEL AND CASINO,"Lodging (hotels, motels, resorts)"
+3770,SPRINGHILL SUITES,"Lodging (hotels, motels, resorts)"
+3771,CAESAR'S HOTEL AND CASINO,"Lodging (hotels, motels, resorts)"
+3772,NEMACOLIN WOODLANDS,"Lodging (hotels, motels, resorts)"
+3773,THE VENETIAN RESORT HOTEL CASINO,"Lodging (hotels, motels, resorts)"
+3774,NEW YORK-NEW YORK HOTEL AND CASINO,"Lodging (hotels, motels, resorts)"
+3775,SANDS RESORT,"Lodging (hotels, motels, resorts)"
+3776,NEVELE GRAND RESORT AND COUNTRY CLUB,"Lodging (hotels, motels, resorts)"
+3777,MANDALAY BAY RESORT,"Lodging (hotels, motels, resorts)"
+3778,FOUR POINTS HOTELS,"Lodging (hotels, motels, resorts)"
+3779,W HOTELS,"Lodging (hotels, motels, resorts)"
+3780,DISNEY RESORTS,"Lodging (hotels, motels, resorts)"
+3781,PATRICIA GRAND RESORT HOTELS,"Lodging (hotels, motels, resorts)"
+3782,ROSEN HOTELS AND RESORTS,"Lodging (hotels, motels, resorts)"
+3783,TOWN AND COUNTRY RESORT & CONVENTION CENTER,"Lodging (hotels, motels, resorts)"
+3784,FIRST HOSPITALITY HOTELS,"Lodging (hotels, motels, resorts)"
+3785,OUTRIGGER HOTELS AND RESORTS,"Lodging (hotels, motels, resorts)"
+3786,OHANA HOTELS OF HAWAII,"Lodging (hotels, motels, resorts)"
+3787,CARIBE ROYALE RESORTS,"Lodging (hotels, motels, resorts)"
+3788,ALA MOANA HOTEL,"Lodging (hotels, motels, resorts)"
+3789,SMUGGLER'S NOTCH RESORT,"Lodging (hotels, motels, resorts)"
+3790,RAFFLES HOTELS,"Lodging (hotels, motels, resorts)"
+3791,STAYBRIDGE SUITES,"Lodging (hotels, motels, resorts)"
+3792,CLARIDGE CASINO HOTEL,"Lodging (hotels, motels, resorts)"
+3793,FLAMINGO HOTELS,"Lodging (hotels, motels, resorts)"
+3794,GRAND CASINO HOTELS,"Lodging (hotels, motels, resorts)"
+3795,PARIS LAS VEGAS HOTEL,"Lodging (hotels, motels, resorts)"
+3796,PEPPERMILL HOTEL CASINO,"Lodging (hotels, motels, resorts)"
+3797,ATLANTIC CITY HILTON RESORTS,"Lodging (hotels, motels, resorts)"
+3798,EMBASSY VACATION RESORT,"Lodging (hotels, motels, resorts)"
+3799,HALE KOA HOTEL,"Lodging (hotels, motels, resorts)"
+3800,HOMESTEAD SUITES,"Lodging (hotels, motels, resorts)"
+3801,WILDERNESS HOTEL AND RESORT,"Lodging (hotels, motels, resorts)"
+3802,THE PALACE HOTEL,"Lodging (hotels, motels, resorts)"
+3803,The Wigwam Golf Resort and Spa,"Lodging (hotels, motels, resorts)"
+3804,The Diplomat Country Club and Spa,"Lodging (hotels, motels, resorts)"
+3805,The Atlantic,"Lodging (hotels, motels, resorts)"
+3806,Princeville Resort,"Lodging (hotels, motels, resorts)"
+3807,ELEMENT,"Lodging (hotels, motels, resorts)"
+3808,LXR,"Lodging (hotels, motels, resorts)"
+3809,Settle Inn,"Lodging (hotels, motels, resorts)"
+3810,La Costa Resort,"Lodging (hotels, motels, resorts)"
+3811,PREMIER INN,"Lodging (hotels, motels, resorts)"
+3812,HYATT PLACE,"Lodging (hotels, motels, resorts)"
+3813,HOTEL INDIGO,"Lodging (hotels, motels, resorts)"
+3814,THE ROOSEVELT HOTEL NY,"Lodging (hotels, motels, resorts)"
+3815,NICKELODEON FAMILY SUITES BY HOLIDAY INN,"Lodging (hotels, motels, resorts)"
+3816,HOME2SUITES,"Lodging (hotels, motels, resorts)"
+3817,Affinia,"Lodging (hotels, motels, resorts)"
+3818,MAINSTAY SUITES,"Lodging (hotels, motels, resorts)"
+3819,OXFORD SUITES,"Lodging (hotels, motels, resorts)"
+3820,JUMEIRAH ESSEX HOUSE,"Lodging (hotels, motels, resorts)"
+3821,CARIBE ROYALE,"Lodging (hotels, motels, resorts)"
+3822,CROSSLAND,"Lodging (hotels, motels, resorts)"
+3823,GRAND SIERRA RESORT,"Lodging (hotels, motels, resorts)"
+3824,ARIA,"Lodging (hotels, motels, resorts)"
+3825,VDARA,"Lodging (hotels, motels, resorts)"
+3826,AUTOGRAPH,"Lodging (hotels, motels, resorts)"
+3827,GALT HOUSE,"Lodging (hotels, motels, resorts)"
+3828,COSMOPOLITAN OF LAS VEGAS,"Lodging (hotels, motels, resorts)"
+3829,COUNTRY INN BY RADISSON,"Lodging (hotels, motels, resorts)"
+3830,PARK PLAZA HOTEL,"Lodging (hotels, motels, resorts)"
+3831,WALDORF,"Lodging (hotels, motels, resorts)"
+3832,CURIO HOTELS,"Lodging (hotels, motels, resorts)"
+3833,CANOPY,"Lodging (hotels, motels, resorts)"
+3834,BAYMONT INN & SUITES,"Lodging (hotels, motels, resorts)"
+3835,DOLCE HOTELS AND RESORTS,"Lodging (hotels, motels, resorts)"
+3836,HAWTHORN BY WYNDHAM,"Lodging (hotels, motels, resorts)"
+3837,HOSHINO RESORTS,"Lodging (hotels, motels, resorts)"
+3838,KIMPTON HOTELS,"Lodging (hotels, motels, resorts)"
+3839,KYORITSU HOTELS,"Lodging (hotels, motels, resorts)"
+3998,China Railway,"Lodging (hotels, motels, resorts)"
+4011,Railroads,Transportation
+4111,"Local and Suburban Commuter Passenger Transportation, Including Ferries",Transportation
+4112,Passenger Railways,Transportation
+4119,Ambulance Services,Transportation
+4121,Taxicabs and Limousines,Transportation
+4131,Bus Lines,Transportation
+4214,"Motor Freight Carriers and Trucking - Local and Long Distance, Moving and Storage Companies, and Local Delivery",Transportation
+4215,"Courier Services - Air and Ground, and Freight Forwarders",Transportation
+4225,"Public Warehousing and Storage - Farm Products, Refrigerated Goods, Household Goods, and Storage",Transportation
+4411,Steamship and Cruise Lines,Transportation
+4457,Boat Rentals and Leasing,Transportation
+4468,"Marinas, Marine Service, and Supplies",Transportation
+4511,Airlines and Air Carriers (Not Elsewhere Classified),Transportation
+4582,"Airports, Flying Fields, and Airport Terminals",Transportation
+4722,Travel Agencies and Tour Operators,Transportation
+4723,Package Tour Operators - Germany Only,Transportation
+4733,Ticket Sales for Large Scenic Spots,Transportation
+4784,Tolls and Bridge Fees,Transportation
+4789,Transportation Services (Not Elsewhere Classified),Transportation
+4812,Telecommunication Equipment and Telephone Sales,Utilities
+4813,Key-entry Telecom Merchant providing single local and long-distance phone calls using a central access number in a non-face-to-face environment using key entry,Utilities
+4814,"Telecommunication Services, including Local and Long-Distance Calls, Credit Card Calls, Calls Through Use of Magnetic-Stripe-Reading Telephones, and Fax Services",Utilities
+4815,Monthly summary telephone charges,Utilities
+4816,Computer Network/Information Services,Utilities
+4821,Telegraph Services,Utilities
+4829,Money Transfer,Utilities
+4899,"Cable, Satellite and Other Pay Television/Radio/Streaming Services",Utilities
+4900,"Utilities - Electric, Gas, Water, and Sanitary",Utilities
+5013,Motor Vehicle Supplies and New Parts,Retail outlets
+5021,Office and Commercial Furniture,Retail outlets
+5039,Construction Materials (Not Elsewhere Classified ),Retail outlets
+5044,"Photographic, Photocopy, Microfilm Equipment and Supplies",Retail outlets
+5045,Computers and Computer Peripheral Equipment and Software,Retail outlets
+5046,Commercial Equipment (Not Elsewhere Classified),Retail outlets
+5047,"Medical, Dental, Ophthalmic and Hospital Equipment and Supplies",Retail outlets
+5051,Metal Service Centers and Offices,Retail outlets
+5065,Electrical Parts and Equipment,Retail outlets
+5072,"Hardware, Equipment and Supplies",Retail outlets
+5074,Plumbing and Heating Equipment and Supplies,Retail outlets
+5085,Industrial Supplies (Not Elsewhere Classified),Retail outlets
+5094,"Precious Stones and Metals, Watches and Jewelry",Retail outlets
+5099,Durable Goods (Not Elsewhere Classified),Retail outlets
+5111,"Stationery, Office Supplies, Printing and Writing Paper",Retail outlets
+5122,"Drugs, Drug Proprietaries, and Druggist Sundries",Retail outlets
+5131,"Piece Goods, Notions, and Other Dry Goods",Retail outlets
+5137,"Men's, Women's, and Children's Uniforms and Commercial Clothing",Retail outlets
+5139,Commercial Footwear,Retail outlets
+5169,Chemicals and Allied Products (Not Elsewhere Classified),Retail outlets
+5172,Petroleum and Petroleum Products,Retail outlets
+5192,"Books, Periodicals and Newspapers",Retail outlets
+5193,"Florists Supplies, Nursery Stock and Flowers",Retail outlets
+5198,"Paints, Varnishes and Supplies",Retail outlets
+5199,Nondurable Goods (Not Elsewhere Classified),Retail outlets
+5200,Home Supply Warehouse Stores,Retail outlets
+5211,Lumber and Building Materials Stores,Retail outlets
+5231,"Glass, Paint, and Wallpaper Stores",Retail outlets
+5251,Hardware Stores,Retail outlets
+5261,Nurseries and Lawn and Garden Supply Stores,Retail outlets
+5262,Marketplaces,Retail outlets
+5271,Mobile Home Dealers,Retail outlets
+5300,Wholesale Clubs,Retail outlets
+5309,Duty Free Stores,Retail outlets
+5310,Discount Stores,Retail outlets
+5311,Department Stores,Retail outlets
+5331,Variety Stores,Retail outlets
+5399,Miscellaneous General Merchandise,Retail outlets
+5411,Grocery Stores and Supermarkets,Retail outlets
+5422,Freezer and Locker Meat Provisioners,Retail outlets
+5441,"Candy, Nut, and Confectionery Stores",Retail outlets
+5451,Dairy Products Stores,Retail outlets
+5462,Bakeries,Retail outlets
+5499,Miscellaneous Food Stores - Convenience Stores and Specialty Markets,Retail outlets
+5511,"Car and Truck Dealers (New and Used) Sales, Service, Repairs, Parts, and Leasing",Retail outlets
+5521,"Car and Truck Dealers (Used Only) Sales, Service, Repairs, Parts, and Leasing",Retail outlets
+5531,"Auto Store, Home Supply Stores",Retail outlets
+5532,Automotive Tire Stores,Retail outlets
+5533,Automotive Parts and Accessories Stores,Retail outlets
+5541,Service Stations (With or without Ancillary Services),Retail outlets
+5542,Automated Fuel Dispensers,Retail outlets
+5551,Boat Dealers,Retail outlets
+5552,Electric Vehicle Charging,Retail outlets
+5561,"Camper, Recreational and Utility Trailer Dealers",Retail outlets
+5571,Motorcycle Shops and Dealers,Retail outlets
+5592,Motor Homes Dealers,Retail outlets
+5598,Snowmobile Dealers,Retail outlets
+5599,"Miscellaneous Automotive, Aircraft, and Farm Equipment Dealers (Not Elsewhere Classified)",Retail outlets
+5611,Men's and Boys' Clothing and Accessories Stores,Clothing outlets
+5621,Women's Ready-To-Wear Stores ..,Clothing outlets
+5631,Women's Accessory and Specialty Shops,Clothing outlets
+5641,Children's and Infants' Wear Stores,Clothing outlets
+5651,Family Clothing Stores,Clothing outlets
+5655,Sports and Riding Apparel Stores,Clothing outlets
+5661,Shoe Stores,Clothing outlets
+5681,Furriers and Fur Shops,Clothing outlets
+5691,Men's and Women's Clothing Stores,Clothing outlets
+5697,"Tailors, Seamstresses, Mending, and Alterations",Clothing outlets
+5698,Wig and Toupee Stores,Clothing outlets
+5699,Miscellaneous Apparel and Accessory Shops,Clothing outlets
+5712,"Furniture, Home Furnishings, and Equipment Stores, Except Appliances",Miscellaneous outlets
+5713,Floor Covering Stores,Miscellaneous outlets
+5714,"Drapery, Window Covering, and Upholstery Stores",Miscellaneous outlets
+5715,Alcoholic beverage wholesalers,Miscellaneous outlets
+5718,"Fireplace, Fireplace Screens and Accessories Stores",Miscellaneous outlets
+5719,Miscellaneous Home Furnishing Specialty Stores,Miscellaneous outlets
+5722,Household Appliance Stores,Miscellaneous outlets
+5732,Electronics Stores,Miscellaneous outlets
+5733,"Music Stores - Musical Instruments, Pianos, and Sheet Music",Miscellaneous outlets
+5734,Computer Software Stores,Miscellaneous outlets
+5735,Record Stores,Miscellaneous outlets
+5811,Caterers,Miscellaneous outlets
+5812,Eating Places and Restaurants,Miscellaneous outlets
+5813,"Drinking Places (Alcoholic Beverages) - Bars, Taverns, Nightclubs, Cocktail Lounges, and Discotheques",Miscellaneous outlets
+5814,Fast Food Restaurants,Miscellaneous outlets
+5815,"Digital Goods Media - Books, Movies, Digital artwork/images, Music",Miscellaneous outlets
+5816,Digital Goods - Games,Miscellaneous outlets
+5817,Digital Goods - Applications (Excludes Games),Miscellaneous outlets
+5818,Digital Goods - Large Digital Goods Merchant,Miscellaneous outlets
+5912,Drug Stores and Pharmacies,Miscellaneous outlets
+5921,"Package Stores - Beer, Wine, and Liquor",Miscellaneous outlets
+5931,Used Merchandise and Secondhand Stores,Miscellaneous outlets
+5932,"Antique Shops - Sales, Repairs, and Restoration Services",Miscellaneous outlets
+5933,Pawn Shops,Miscellaneous outlets
+5935,Wrecking and Salvage Yards,Miscellaneous outlets
+5937,Antique Reproductions,Miscellaneous outlets
+5940,Bicycle Shops - Sales and Service,Miscellaneous outlets
+5941,Sporting Goods Stores,Miscellaneous outlets
+5942,Book Stores,Miscellaneous outlets
+5943,"Stationery Stores, Office and School Supply Stores",Miscellaneous outlets
+5944,"Jewelry Stores, Watches, Clocks, and Silverware Stores",Miscellaneous outlets
+5945,"Hobby, Toy, and Game Shops",Miscellaneous outlets
+5946,Camera and Photographic Supply Stores,Miscellaneous outlets
+5947,"Gift, Card, Novelty and Souvenir Shops",Miscellaneous outlets
+5948,Luggage and Leather Goods Stores,Miscellaneous outlets
+5949,"Sewing, Needlework, Fabric and Piece Goods Stores",Miscellaneous outlets
+5950,Glassware/Crystal Stores,Miscellaneous outlets
+5960,Direct Marketing - Insurance Services,Miscellaneous outlets
+5962,Direct Marketing - Travel-Related Arrangement Services,Miscellaneous outlets
+5963,Door-To-Door Sales,Miscellaneous outlets
+5964,Direct Marketing - Catalog Merchant,Miscellaneous outlets
+5965,Direct Marketing - Combination Catalog and Retail Merchant,Miscellaneous outlets
+5966,Direct Marketing - Outbound Telemarketing Merchant,Miscellaneous outlets
+5967,Direct Marketing - Inbound Teleservices Merchant,Miscellaneous outlets
+5968,Direct Marketing - Continuity/Subscription Merchant,Miscellaneous outlets
+5969,Direct Marketing - Other Direct Marketers (Not Elsewhere Classified),Miscellaneous outlets
+5970,Artist's Supply and Craft Shops,Miscellaneous outlets
+5971,Art Dealers and Galleries,Miscellaneous outlets
+5972,Stamp and Coin Stores,Miscellaneous outlets
+5973,Religious Goods Stores,Miscellaneous outlets
+5975,"Hearing Aids - Sales, Service, and Supply",Miscellaneous outlets
+5976,Orthopedic Goods - Prosthetic Devices,Miscellaneous outlets
+5977,Cosmetic Stores,Miscellaneous outlets
+5978,"Typewriter Stores - Sales, Rentals, and Service",Miscellaneous outlets
+5983,"Fuel Dealers - Fuel Oil, Wood, Coal, and Liquefied Petroleum",Miscellaneous outlets
+5992,Florists,Miscellaneous outlets
+5993,Cigar Stores and Stands,Miscellaneous outlets
+5994,News Dealers and Newsstands,Miscellaneous outlets
+5995,"Pet Shops, Pet Foods and Supplies Stores",Miscellaneous outlets
+5996,Swimming Pools - Sales and Service,Miscellaneous outlets
+5997,Electric Razor Stores - Sales and Service,Miscellaneous outlets
+5998,Tent and Awning Shops,Miscellaneous outlets
+5999,Miscellaneous and Specialty Retail Shops,Miscellaneous outlets
+6010,Financial Institutions - Manual Cash Disbursements,Service providers
+6011,Financial Institutions - Automated Cash Disbursements,Service providers
+6012,"Financial Institutions - Merchandise, Services, and Debt Repayment",Service providers
+6050,Quasi Cash: Customer Financial Institution,Service providers
+6051,"Non-Financial Institutions - Foreign Currency, Non-Fiat Currency (for example: Cryptocurrency), Money Orders (Not Money Transfer), Account Funding (not Stored Value Load), Travelers Cheques, and Debt Repayment",Service providers
+6211,Security Brokers/Dealers,Service providers
+6300,"Insurance Sales, Underwriting, and Premiums",Service providers
+6381,Insurance,Service providers
+6399,Insurance - Unclassified,Service providers
+6513,Real Estate Agents and Managers,Service providers
+6532,Payment Transaction: Customer Financial Institution,Service providers
+6533,Payment Transaction: Merchant,Service providers
+6536,MoneySend Intracountry,Service providers
+6537,MoneySend Intercountry,Service providers
+6538,Funding Transactions for MoneySend,Service providers
+6540,Non-Financial Institutions - Stored Value Card Purchase/Load,Service providers
+7011,"Lodging - Hotels, Motels, Resorts, Central Reservation Services (Not Elsewhere Classified)",Service providers
+7012,Timeshares,Service providers
+7013,Real Estate Agent - Brokers,Service providers
+7032,Sporting and Recreational Camps,Service providers
+7033,Trailer Parks and Campgrounds,Service providers
+7210,"Laundry, Cleaning, and Garment Services",Service providers
+7211,Laundries - Family and Commercial,Service providers
+7216,Dry Cleaners,Service providers
+7217,Carpet and Upholstery Cleaning,Service providers
+7221,Photographic Studios,Service providers
+7230,Beauty and Barber Shops,Service providers
+7251,"Shoe Repair Shops, Shoeshine Parlors, and Hat Cleaning Shops",Service providers
+7261,Funeral Services and Crematories,Service providers
+7273,Dating Services,Service providers
+7276,Tax Preparation Services,Service providers
+7277,"Counseling Services - Debt, Marriage, and Personal",Service providers
+7278,Buying and Shopping Services and Clubs,Service providers
+7280,Private Hospital,Service providers
+7295,Housekeeping Service (China),Service providers
+7296,"Clothing Rental - Costumes, Uniforms, Formal Wear",Service providers
+7297,Massage Parlors,Service providers
+7298,Health and Beauty Spas,Service providers
+7299,Miscellaneous Personal Services (Not Elsewhere Classified),Service providers
+7311,Advertising Services,Business services
+7321,Consumer Credit Reporting Agencies,Business services
+7322,Collection Agencies,Business services
+7333,"Commercial Photography, Art, and Graphics",Business services
+7338,"Quick Copy, Reproduction, and Blueprinting Services",Business services
+7339,Stenographic and Secretarial Support,Business services
+7342,Exterminating and Disinfecting Services,Business services
+7349,"Cleaning, Maintenance, and Janitorial Services",Business services
+7361,Employment Agencies and Temporary Help Services,Business services
+7372,"Computer Programming, Data Processing, and Integrated Systems Design Services",Business services
+7375,Information Retrieval Services,Business services
+7379,"Computer Maintenance, Repair and Services (Not Elsewhere Classified)",Business services
+7392,"Management, Consulting, and Public Relations Services",Business services
+7393,"Detective Agencies, Protective Services, and Security Services, including Armored Cars, and Guard Dogs",Business services
+7394,"Equipment, Tool, Furniture, and Appliance Rental and Leasing",Business services
+7395,Photofinishing Laboratories and Photo Developing,Business services
+7399,Business Services (Not Elsewhere Classified),Business services
+7512,Automobile Rental Agency,Business services
+7513,Truck and Utility Trailer Rentals,Business services
+7519,Motor Home and Recreational Vehicle Rentals,Business services
+7523,"Parking Lots, Parking Meters and Garages",Business services
+7531,Automotive Body Repair Shops,Repair services
+7534,Tire Retreading and Repair Shops,Repair services
+7535,Automotive Paint Shops,Repair services
+7538,Automotive Service Shops (Non-Dealer),Repair services
+7542,Car Washes,Repair services
+7549,Towing Services,Repair services
+7622,Electronics Repair Shops,Repair services
+7623,Air Conditioning and Refrigeration Repair Shops,Repair services
+7629,Electrical and Small Appliance Repair Shops,Repair services
+7631,"Watch, Clock and Jewelry Repair",Repair services
+7641,"Furniture - Reupholstery, Repair, and Refinishing",Repair services
+7692,Welding Services,Repair services
+7699,Miscellaneous Repair Shops and Related Services,Repair services
+7800,Government-Owned Lotteries (US Region only),Amusement and entertainment
+7801,Government Licensed On-Line Casinos (On-Line Gambling) (US Region only),Amusement and entertainment
+7802,Government-Licensed Horse/Dog Racing (US Region only),Amusement and entertainment
+7829,Motion Picture and Video Tape Production and Distribution,Amusement and entertainment
+7832,Motion Picture Theaters,Amusement and entertainment
+7841,DVD/Video Tape Rental Stores,Amusement and entertainment
+7911,"Dance Halls, Studios and Schools",Amusement and entertainment
+7922,Ticket Agencies and Theatrical Producers (Except Motion Pictures),Amusement and entertainment
+7929,"Bands, Orchestras, and Miscellaneous Entertainers (Not Elsewhere Classified)",Amusement and entertainment
+7932,Billiard and Pool Establishments,Amusement and entertainment
+7933,Bowling Alleys,Amusement and entertainment
+7941,"Commercial Sports, Professional Sports Clubs, Athletic Fields, and Sports Promoters",Amusement and entertainment
+7991,Tourist Attractions and Exhibits,Amusement and entertainment
+7992,Public Golf Courses,Amusement and entertainment
+7993,Video Amusement Game Supplies,Amusement and entertainment
+7994,Video Game Arcades/Establishments,Amusement and entertainment
+7995,"Betting, including Lottery Tickets, Casino Gaming Chips, Off-Track Betting, Wagers at Race Tracks and games of chance to win prizes of monetary value",Amusement and entertainment
+7996,"Amusement Parks, Circuses, Carnivals, and Fortune Tellers",Amusement and entertainment
+7997,"Membership Clubs (Sports, Recreation, Athletic), Country Clubs, and Private Golf Courses",Amusement and entertainment
+7998,"Aquariums, Seaquariums, Dolphinariums, and Zoos",Amusement and entertainment
+7999,Recreation Services (Not Elsewhere Classified),Amusement and entertainment
+8011,Doctors and Physicians (Not Elsewhere Classified),Professional services and membership organizations
+8021,Dentists and Orthodontists,Professional services and membership organizations
+8031,Osteopaths,Professional services and membership organizations
+8041,Chiropractors,Professional services and membership organizations
+8042,Optometrists and Ophthalmologists,Professional services and membership organizations
+8043,"Opticians, Optical Goods, and Eyeglasses",Professional services and membership organizations
+8049,Podiatrists and Chiropodists,Professional services and membership organizations
+8050,"Nursing, Home Healthcare and Personal Care Facilities",Professional services and membership organizations
+8062,Hospitals,Professional services and membership organizations
+8071,Medical and Dental Laboratories,Professional services and membership organizations
+8099,Medical Services and Health Practitioners (Not Elsewhere Classified),Professional services and membership organizations
+8111,Legal Services and Attorneys,Professional services and membership organizations
+8211,Elementary and Secondary Schools,Professional services and membership organizations
+8220,"Colleges, Universities, Professional Schools, and Junior Colleges",Professional services and membership organizations
+8241,Correspondence Schools,Professional services and membership organizations
+8244,Business and Secretarial Schools,Professional services and membership organizations
+8249,Vocational and Trade Schools,Professional services and membership organizations
+8299,Schools and Educational Services (Not Elsewhere Classified),Professional services and membership organizations
+8351,Child Care Services,Professional services and membership organizations
+8398,Charitable Social Service Organizations,Professional services and membership organizations
+8641,"Civic, Social, and Fraternal Associations",Professional services and membership organizations
+8651,Political Organizations,Professional services and membership organizations
+8661,Religious Organizations,Professional services and membership organizations
+8675,Automobile Associations,Professional services and membership organizations
+8699,Membership Organizations (Not Elsewhere Classified),Professional services and membership organizations
+8734,Testing Laboratories (Non-Medical Testing),Professional services and membership organizations
+8911,"Architectural, Engineering, and Surveying Services",Professional services and membership organizations
+8912,"Fitments, Ornaments and Gardening",Professional services and membership organizations
+8931,"Accounting, Auditing, and Bookkeeping Services",Professional services and membership organizations
+8999,Professional Services (Not Elsewhere Classified),Professional services and membership organizations
+9211,"Court Costs, Including Alimony and Child Support",Government services
+9222,Fines,Government services
+9223,Bail and Bond Payments,Government services
+9311,Tax Payments,Government services
+9399,Government Services (Not Elsewhere Classified),Government services
+9400,Embassy Fee Payments,Government services
+9402,Postal Services - Government Only,Government services
+9405,U.S. Federal Government Agencies or Departments,Other
+9406,Government-Owned Lotteries (Non-U.S. region),Other
+9702,Emergency Services (GCAS) (Visa use only),Other
+9950,Intra-Company Purchases,Other

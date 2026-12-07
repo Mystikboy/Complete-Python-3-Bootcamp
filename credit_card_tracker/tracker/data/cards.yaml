@@ -1,0 +1,585 @@
+# Credit card catalog: the T&C facts the tracker calculates with.
+#
+# This file is the "reference" layer. It is refreshed by the monthly T&C
+# research task (see README) and every change is logged in TERMS_CHANGELOG.md.
+# Your own corrections made in the app (Card terms page) are stored in the
+# shared data folder as overrides and win over this file.
+#
+# Field guide
+#   reward_type      miles | cashback | points
+#   base.rate        miles per $1 (mpd) for miles cards; fraction (0.016 = 1.6%) for cashback
+#   base.block       earn is calculated per whole block of this many dollars, per transaction,
+#                    rounded down (UOB / DBS / OCBC award per S$5; Citi / HSBC per S$1)
+#   window_basis     posting_date | transaction_date: which date decides the spend window
+#   window_grace_days  transaction_date cards that still need the txn to post within N days
+#                      of the next period (e.g. Maybank: posted by the 10th)
+#   bonuses          evaluated top to bottom; the first rule that matches wins
+#     rate           total earn rate for matching spend (replaces base)
+#     match.any      list of clauses; a clause matches when ALL of its conditions hold:
+#                      mccs / exclude_mccs   codes or ranges ("3000-3350")
+#                      channels             see tracker/models.py CHANNELS
+#                      foreign_currency     true | false
+#                      exclude_merchants    case-insensitive substrings
+#     requires_selection  only active when this option is ticked on your wallet card
+#     cap            {amount, period, unit: spend|reward, group}
+#                    rules sharing a group share one cap
+#     min_spend      {amount, period, scope: rule|group|card}; bonus only if met
+#   min_spend        card-level minimum (e.g. cashback cards); scope card
+#   periods          calendar_month | statement_month | calendar_quarter | card_year | calendar_year
+#   confidence       high | medium | low: how sure we are that this entry matches current T&Cs
+
+exclusion_sets:
+  # MCCs that earn no rewards on most Singapore cards. Each issuer's own list
+  # differs slightly - check the card's T&Cs (sources) for the exact list.
+  sg_common:
+    - "4829"       # money transfer
+    - "4900"       # utilities
+    - "5960"       # direct marketing - insurance
+    - "6010-6012"  # cash disbursement / financial institutions
+    - "6050-6051"  # quasi-cash
+    - "6211"       # securities brokers
+    - "6300"       # insurance
+    - "6513"       # real estate agents & rentals
+    - "6529-6540"  # stored value / e-wallet top-ups (GrabPay, YouTrip...)
+    - "7995"       # betting
+    - "8211-8299"  # education
+    - "8398"       # charities
+    - "8651"       # political organisations
+    - "8661"       # religious organisations
+    - "9211-9405"  # government services, fines, tax
+  travel:
+    - "3000-3999"  # airlines, car rental, hotels (brand MCCs)
+    - "4411"       # cruise lines
+    - "4511"       # airlines
+    - "4722"       # travel agencies (Agoda, Booking.com, Expedia, Klook...)
+    - "7011"       # hotels
+    - "7512"       # car rental
+  apparel:
+    - "5311"
+    - "5611"
+    - "5621"
+    - "5631"
+    - "5641"
+    - "5651"
+    - "5655"
+    - "5661"
+    - "5691"
+    - "5699"
+    - "5948"
+  dining:
+    - "5811"
+    - "5812"
+    - "5813"
+    - "5814"
+
+cards:
+  citi_rewards:
+    name: Citi Rewards Card (Mastercard)
+    issuer: Citibank Singapore
+    bank: citi
+    network: Mastercard
+    reward_type: miles
+    annual_fee: 196.20
+    first_year_free: true
+    fcy_fee_pct: 3.25
+    window_basis: posting_date
+    base: {rate: 0.4, block: 1}
+    bonuses:
+      - id: online
+        label: 4 mpd online (excl. travel, in-app wallets)
+        rate: 4.0
+        match:
+          any:
+            - channels: [online]
+              exclude_mccs: ["@travel"]
+        cap: {amount: 1000, period: statement_month, unit: spend, group: rewards_4mpd}
+      - id: shopping
+        label: 4 mpd fashion & department stores
+        rate: 4.0
+        match:
+          any:
+            - mccs: ["@apparel"]
+              channels: [in_person, contactless_card, mobile_contactless, online, recurring]
+        cap: {amount: 1000, period: statement_month, unit: spend, group: rewards_4mpd}
+    exclusions: ["@sg_common"]
+    notes: >-
+      The Visa version was discontinued on 15 Oct 2026, so only the Mastercard
+      cap remains. Paying through Amaze turns in-store spend into online spend
+      (Amaze charges its own fee). Mobile-wallet payments made in-app earn
+      only the base rate.
+    sources:
+      - https://www.citibank.com.sg/credit-cards/rewards/citi-rewards-card/
+      - https://mainlymiles.com/2026/08/18/citi-rewards-card-review-2026/
+      - https://milelion.com/2026/07/30/which-cards-track-spending-by-transaction-date-vs-posting-date/
+    last_verified: 2026-12-07
+    confidence: medium
+
+  dbs_wwmc:
+    name: DBS Woman's World Mastercard
+    issuer: DBS Bank
+    bank: dbs
+    network: Mastercard
+    reward_type: miles
+    annual_fee: 196.20
+    first_year_free: true
+    fcy_fee_pct: 3.25
+    window_basis: transaction_date
+    base: {rate: 0.4, block: 5}
+    fcy_base_rate: 1.2
+    bonuses:
+      - id: online
+        label: 4 mpd online
+        rate: 4.0
+        match:
+          any:
+            - channels: [online, online_mobile_wallet, recurring]
+        cap: {amount: 1000, period: calendar_month, unit: spend, group: wwmc_online}
+    exclusions: ["@sg_common"]
+    notes: >-
+      Cap cut from S$1,500 to S$1,000 on 1 Aug 2025. DBS assigns spend to a
+      month by transaction (merchant settlement) date, so a late-night online
+      purchase on the last day of the month can land in the next month.
+      Points are awarded per S$5 block. Online spend in foreign currency beyond
+      the cap earns 1.2 mpd.
+    sources:
+      - https://www.dbs.com.sg/personal/cards/credit-cards/dbs-woman-mastercard-card
+      - https://mainlymiles.com/2026/02/11/dbs-wwmc-review-2026/
+      - https://milelion.com/2025/06/11/nerfed-dbs-womans-world-card-cuts-monthly-4-mpd-cap-to-s1000/
+    last_verified: 2026-12-07
+    confidence: high
+
+  uob_preferred_visa:
+    name: UOB Preferred Visa (formerly Preferred Platinum Visa)
+    issuer: UOB
+    bank: uob
+    network: Visa
+    reward_type: miles
+    annual_fee: 196.20
+    first_year_free: true
+    fcy_fee_pct: 3.25
+    window_basis: posting_date
+    base: {rate: 0.4, block: 5}
+    bonuses:
+      - id: mobile_contactless
+        label: 4 mpd mobile contactless (incl. SimplyGo)
+        rate: 4.0
+        match:
+          any:
+            - channels: [mobile_contactless]
+        cap: {amount: 600, period: calendar_month, unit: spend, group: ppv_contactless}
+      - id: online_selected
+        label: 4 mpd selected online MCCs
+        rate: 4.0
+        match:
+          any:
+            - channels: [online, online_mobile_wallet]
+              mccs: ["4121", "4816", "5045", "5262", "5309", "5310", "5311", "5331", "5399",
+                     "5411", "5441", "5462", "5499", "5611", "5621", "5631", "5641", "5651",
+                     "5655", "5661", "5691", "5699", "5732-5735", "5811-5814", "5912",
+                     "5942", "5944-5949", "5964-5970", "5992", "5999", "7278", "7832",
+                     "7841", "7922", "7991", "7996", "7998", "7999"]
+        cap: {amount: 600, period: calendar_month, unit: spend, group: ppv_online}
+    exclusions: ["@sg_common"]
+    notes: >-
+      Renamed 10 Mar 2026. Since 1 Oct 2025 the bonus is split into two separate
+      S$600 sub-caps per calendar month (contactless, online). Physical-card taps
+      and in-app wallet payments do not count as mobile contactless. UOB gives no
+      way to see progress against the sub-caps, which is why this tracker counts
+      them for you. The online MCC list here is approximate - check the T&C list.
+    sources:
+      - https://www.uob.com.sg/personal/cards/rewards/preferred-platinum-visa-card.page
+      - https://milelion.com/2026/03/29/review-uob-preferred-platinum-visa-card/
+      - https://mainlymiles.com/2026/07/22/uob-preferred-visa-review-2026/
+    last_verified: 2026-12-07
+    confidence: medium
+
+  uob_visa_signature:
+    name: UOB Visa Signature
+    issuer: UOB
+    bank: uob
+    network: Visa
+    reward_type: miles
+    annual_fee: 218.00
+    first_year_free: true
+    fcy_fee_pct: 3.25
+    window_basis: posting_date
+    base: {rate: 0.4, block: 5}
+    bonuses:
+      - id: overseas
+        label: 4 mpd foreign currency
+        rate: 4.0
+        match:
+          any:
+            - foreign_currency: true
+        cap: {amount: 1200, period: statement_month, unit: spend, group: vs_overseas}
+        min_spend: {amount: 1000, period: statement_month, scope: group}
+      - id: local_contactless_petrol
+        label: 4 mpd local contactless, SimplyGo & petrol
+        rate: 4.0
+        match:
+          any:
+            - foreign_currency: false
+              channels: [contactless_card, mobile_contactless]
+            - foreign_currency: false
+              mccs: ["5541", "5542"]
+              exclude_merchants: ["shell", "spc"]
+        cap: {amount: 1200, period: statement_month, unit: spend, group: vs_local}
+        min_spend: {amount: 1000, period: statement_month, scope: group}
+    exclusions: ["@sg_common"]
+    notes: >-
+      Two independent buckets, each needs S$1,000 of qualifying spend in the
+      statement month before any of it earns 4 mpd. Refunds can pull you back
+      under the minimum. Shell and SPC petrol are excluded.
+    sources:
+      - https://www.uob.com.sg/personal/cards/rewards/visa-signature-card.page
+      - https://milelion.com/2026/08/10/review-uob-visa-signature-card/
+      - https://mainlymiles.com/2026/07/29/uob-visa-signature-review-2026/
+    last_verified: 2026-12-07
+    confidence: medium
+
+  uob_ladys:
+    name: UOB Lady's Card
+    issuer: UOB
+    bank: uob
+    network: Mastercard
+    reward_type: miles
+    annual_fee: 196.20
+    first_year_free: true
+    fcy_fee_pct: 3.25
+    window_basis: posting_date
+    base: {rate: 0.4, block: 5}
+    selectable_categories: [beauty_wellness, dining, entertainment, family, fashion, transport, travel]
+    max_selections: 1
+    bonuses: &ladys_bonuses
+      - id: beauty_wellness
+        label: 4 mpd Beauty & Wellness
+        rate: 4.0
+        requires_selection: beauty_wellness
+        match: {any: [{mccs: ["5912", "5977", "7230", "7297", "7298"]}]}
+        cap: {amount: 1000, period: calendar_month, unit: spend, group: ladys}
+      - id: dining
+        label: 4 mpd Dining
+        rate: 4.0
+        requires_selection: dining
+        match: {any: [{mccs: ["@dining", "5441", "5462"]}]}
+        cap: {amount: 1000, period: calendar_month, unit: spend, group: ladys}
+      - id: entertainment
+        label: 4 mpd Entertainment
+        rate: 4.0
+        requires_selection: entertainment
+        match: {any: [{mccs: ["5813", "7832", "7922"]}]}
+        cap: {amount: 1000, period: calendar_month, unit: spend, group: ladys}
+      - id: family
+        label: 4 mpd Family (groceries, children's wear, toys)
+        rate: 4.0
+        requires_selection: family
+        match: {any: [{mccs: ["5411", "5641", "5945"]}]}
+        cap: {amount: 1000, period: calendar_month, unit: spend, group: ladys}
+      - id: fashion
+        label: 4 mpd Fashion
+        rate: 4.0
+        requires_selection: fashion
+        match: {any: [{mccs: ["@apparel", "5948", "5949"]}]}
+        cap: {amount: 1000, period: calendar_month, unit: spend, group: ladys}
+      - id: transport
+        label: 4 mpd Transport
+        rate: 4.0
+        requires_selection: transport
+        match: {any: [{mccs: ["4111", "4121", "4789", "5541", "5542"]}]}
+        cap: {amount: 1000, period: calendar_month, unit: spend, group: ladys}
+      - id: travel
+        label: 4 mpd Travel
+        rate: 4.0
+        requires_selection: travel
+        match: {any: [{mccs: ["@travel"]}]}
+        cap: {amount: 1000, period: calendar_month, unit: spend, group: ladys}
+    exclusions: ["@sg_common"]
+    notes: >-
+      Pick one bonus category (changeable quarterly) - tick it on your wallet
+      card. Cap S$1,000 per calendar month by posting date.
+    sources:
+      - https://www.uob.com.sg/personal/cards/rewards/ladys-card.page
+      - https://milelion.com/2026/08/18/review-uob-ladys-card-ladys-solitaire/
+      - https://mainlymiles.com/2026/10/26/uob-ladys-cards-review-2026/
+    last_verified: 2026-12-07
+    confidence: medium
+
+  uob_ladys_solitaire:
+    name: UOB Lady's Solitaire Card
+    issuer: UOB
+    bank: uob
+    network: Mastercard
+    reward_type: miles
+    annual_fee: 414.20
+    first_year_free: true
+    fcy_fee_pct: 3.25
+    window_basis: posting_date
+    base: {rate: 0.4, block: 5}
+    selectable_categories: [beauty_wellness, dining, entertainment, family, fashion, transport, travel]
+    max_selections: 2
+    bonuses:
+      - {id: beauty_wellness, label: 4 mpd Beauty & Wellness, rate: 4.0, requires_selection: beauty_wellness, match: {any: [{mccs: ["5912", "5977", "7230", "7297", "7298"]}]}, cap: {amount: 750, period: calendar_month, unit: spend, group: sol_beauty_wellness}}
+      - {id: dining, label: 4 mpd Dining, rate: 4.0, requires_selection: dining, match: {any: [{mccs: ["@dining", "5441", "5462"]}]}, cap: {amount: 750, period: calendar_month, unit: spend, group: sol_dining}}
+      - {id: entertainment, label: 4 mpd Entertainment, rate: 4.0, requires_selection: entertainment, match: {any: [{mccs: ["5813", "7832", "7922"]}]}, cap: {amount: 750, period: calendar_month, unit: spend, group: sol_entertainment}}
+      - {id: family, label: 4 mpd Family, rate: 4.0, requires_selection: family, match: {any: [{mccs: ["5411", "5641", "5945"]}]}, cap: {amount: 750, period: calendar_month, unit: spend, group: sol_family}}
+      - {id: fashion, label: 4 mpd Fashion, rate: 4.0, requires_selection: fashion, match: {any: [{mccs: ["@apparel", "5948", "5949"]}]}, cap: {amount: 750, period: calendar_month, unit: spend, group: sol_fashion}}
+      - {id: transport, label: 4 mpd Transport, rate: 4.0, requires_selection: transport, match: {any: [{mccs: ["4111", "4121", "4789", "5541", "5542"]}]}, cap: {amount: 750, period: calendar_month, unit: spend, group: sol_transport}}
+      - {id: travel, label: 4 mpd Travel, rate: 4.0, requires_selection: travel, match: {any: [{mccs: ["@travel"]}]}, cap: {amount: 750, period: calendar_month, unit: spend, group: sol_travel}}
+    exclusions: ["@sg_common"]
+    notes: >-
+      Two bonus categories, S$750 cap each per calendar month (S$1,500 total)
+      per MileLion / MainlyMiles Aug-Oct 2026. One MileLion post still quotes a
+      shared S$2,000 cap - confirm on the T&Cs. Annual fee is approximate.
+    sources:
+      - https://www.uob.com.sg/personal/cards/rewards/ladys-solitaire-card.page
+      - https://mainlymiles.com/2026/10/26/uob-ladys-cards-review-2026/
+    last_verified: 2026-12-07
+    confidence: low
+
+  hsbc_revolution:
+    name: HSBC Revolution Card
+    issuer: HSBC Singapore
+    bank: hsbc
+    network: Visa
+    reward_type: miles
+    annual_fee: 0
+    first_year_free: true
+    fcy_fee_pct: 3.25
+    window_basis: posting_date
+    base: {rate: 0.4, block: 1}
+    selectable_categories: [ega_8mpd]
+    max_selections: 1
+    bonuses:
+      - id: enhanced_8mpd
+        label: 8 mpd tier (S$50,000 kept in an HSBC Everyday Global Account that month)
+        rate: 8.0
+        requires_selection: ega_8mpd
+        match: &revo_match
+          any:
+            - channels: [online, online_mobile_wallet, contactless_card, mobile_contactless]
+              mccs: ["@dining", "@apparel", "@travel", "4111", "4121", "4131", "5309", "5732",
+                     "5945", "5999", "7832", "7922"]
+        cap: {amount: 1200, period: calendar_month, unit: spend, group: revo_8}
+      - id: online_contactless
+        label: 4 mpd online & contactless (dining, shopping, travel, transport)
+        rate: 4.0
+        match: *revo_match
+        cap: {amount: 1000, period: calendar_month, unit: spend, group: revo_4}
+    exclusions: ["@sg_common"]
+    notes: >-
+      From 1 Apr 2026: 4 mpd made permanent on travel & contactless, cap back to
+      S$1,000 per calendar month; new 8 mpd tier (cap S$1,200) for months you
+      hold S$50k in an HSBC EGA. Marketed with no annual fee in 2026. MCC list
+      here is approximate.
+    sources:
+      - https://www.hsbc.com.sg/credit-cards/products/revolution/
+      - https://milelion.com/2026/04/08/review-hsbc-revolution-card/
+      - https://mainlymiles.com/2026/03/16/hsbc-revolution-makes-4-mpd-permanent-adds-8-mpd-tier-from-april/
+    last_verified: 2026-12-07
+    confidence: medium
+
+  maybank_xl_rewards:
+    name: Maybank XL Rewards Card
+    issuer: Maybank Singapore
+    bank: maybank
+    network: Mastercard
+    reward_type: miles
+    annual_fee: null
+    first_year_free: true
+    fcy_fee_pct: 3.25
+    window_basis: transaction_date
+    window_grace_days: 10
+    base: {rate: 0.4, block: 1}
+    bonuses:
+      - id: xl_categories
+        label: 4 mpd on dining, shopping, travel & foreign-currency spend
+        rate: 4.0
+        match:
+          any:
+            - mccs: ["@dining", "@apparel", "@travel", "5309", "5310", "5399", "5732", "5942", "5945", "5999"]
+            - foreign_currency: true
+        cap: {amount: 1000, period: calendar_month, unit: spend, group: xl}
+    exclusions: ["@sg_common"]
+    notes: >-
+      For applicants under 40. Counts a transaction made in month X towards
+      month X if it posts by the 10th of month X+1. Approvals between 1 Jul and
+      30 Sep 2026 had a S$1,500 cap for 4 months. Annual fee not confirmed.
+    sources:
+      - https://www.maybank2u.com.sg/en/personal/cards/credit-cards/xl-rewards-card.page
+      - https://milelion.com/2026/07/05/review-maybank-xl-rewards-card/
+    last_verified: 2026-12-07
+    confidence: low
+
+  ocbc_rewards:
+    name: OCBC Rewards Card
+    issuer: OCBC
+    bank: ocbc
+    network: Visa
+    reward_type: miles
+    annual_fee: 196.20
+    first_year_free: true
+    fcy_fee_pct: 3.25
+    window_basis: posting_date
+    base: {rate: 0.4, block: 5}
+    bonuses:
+      - id: shopping
+        label: 4 mpd on shopping (department stores, fashion, selected online platforms)
+        rate: 4.0
+        match:
+          any:
+            - mccs: ["@apparel", "5262", "5309", "5310", "5399", "5912", "5977"]
+        cap: {amount: 1110, period: calendar_month, unit: spend, group: ocbc_rewards}
+    exclusions: ["@sg_common"]
+    notes: >-
+      A 6 mpd campaign at Shopee / Lazada / Watsons / Taobao / TikTok Shop ran
+      until 30 Jun 2026. Sources disagree on the exact 4 mpd cap.
+    sources:
+      - https://www.ocbc.com/personal-banking/cards/rewards-card
+      - https://blog.moneysmart.sg/credit-cards/ocbc-rewards-credit-card-review/
+    last_verified: 2026-12-07
+    confidence: low
+
+  citi_premiermiles:
+    name: Citi PremierMiles Card
+    issuer: Citibank Singapore
+    bank: citi
+    network: Mastercard
+    reward_type: miles
+    annual_fee: 196.20
+    first_year_free: true
+    fcy_fee_pct: 3.25
+    window_basis: posting_date
+    base: {rate: 1.2, block: 1}
+    bonuses:
+      - id: fcy
+        label: 2.2 mpd on foreign-currency spend
+        rate: 2.2
+        match: {any: [{foreign_currency: true}]}
+    exclusions: ["@sg_common"]
+    notes: Paying the annual fee earns 10,000 Citi Miles. Citi Miles do not expire.
+    sources:
+      - https://www.citibank.com.sg/credit-cards/travel/citi-premiermiles-card/
+      - https://milelion.com/2026/05/16/review-citi-premiermiles-card/
+    last_verified: 2026-12-07
+    confidence: medium
+
+  dbs_altitude:
+    name: DBS Altitude Card
+    issuer: DBS Bank
+    bank: dbs
+    network: Visa
+    reward_type: miles
+    annual_fee: 196.20
+    first_year_free: true
+    fcy_fee_pct: 3.25
+    window_basis: transaction_date
+    base: {rate: 1.3, block: 1}
+    bonuses:
+      - id: fcy
+        label: 2.2 mpd on foreign-currency spend
+        rate: 2.2
+        match: {any: [{foreign_currency: true}]}
+    exclusions: ["@sg_common"]
+    notes: >-
+      Sources disagree on the local rate (1.2 vs 1.3 mpd). The spend-based
+      annual fee waiver ended 1 Aug 2026.
+    sources:
+      - https://www.dbs.com.sg/personal/cards/credit-cards/dbs-altitude-visa-signature-card
+      - https://www.shopback.sg/blog/finance/dbs-altitude-vs-uob-prvi-vs-citi-premiermiles-2026
+    last_verified: 2026-12-07
+    confidence: low
+
+  uob_prvi_miles:
+    name: UOB PRVI Miles Card
+    issuer: UOB
+    bank: uob
+    network: Visa
+    reward_type: miles
+    annual_fee: 261.60
+    first_year_free: false
+    fcy_fee_pct: 3.25
+    window_basis: posting_date
+    base: {rate: 1.4, block: 5}
+    bonuses:
+      - id: fcy
+        label: 2.4 mpd on foreign-currency spend
+        rate: 2.4
+        match: {any: [{foreign_currency: true}]}
+    exclusions: ["@sg_common"]
+    sources:
+      - https://www.uob.com.sg/personal/cards/rewards/prvi-miles-card.page
+      - https://wise.com/sg/blog/best-miles-credit-card
+    last_verified: 2026-12-07
+    confidence: medium
+
+  citi_cashback_plus:
+    name: Citi Cash Back+ Card
+    issuer: Citibank Singapore
+    bank: citi
+    network: Mastercard
+    reward_type: cashback
+    annual_fee: 196.20
+    first_year_free: true
+    fcy_fee_pct: 3.25
+    window_basis: posting_date
+    base: {rate: 0.016, block: 1}
+    bonuses: []
+    exclusions: ["@sg_common"]
+    notes: 1.6% on all eligible spend, no minimum, no cap.
+    sources:
+      - https://www.citibank.com.sg/credit-cards/cashback/cashback-plus-card/
+    last_verified: 2026-12-07
+    confidence: high
+
+  citi_cashback:
+    name: Citi Cash Back Card
+    issuer: Citibank Singapore
+    bank: citi
+    network: Visa
+    reward_type: cashback
+    annual_fee: 196.20
+    first_year_free: true
+    fcy_fee_pct: 3.25
+    window_basis: posting_date
+    base: {rate: 0.0025, block: 1}
+    bonuses:
+      - id: petrol_commute
+        label: 8% petrol & private commute
+        rate: 0.08
+        match: {any: [{mccs: ["5541", "5542", "4121"]}]}
+        cap: {amount: 80, period: statement_month, unit: reward, group: citi_cb_total}
+        min_spend: {amount: 800, period: statement_month, scope: card}
+      - id: dining_groceries
+        label: 6% dining & groceries
+        rate: 0.06
+        match: {any: [{mccs: ["@dining", "5411"]}]}
+        cap: {amount: 80, period: statement_month, unit: reward, group: citi_cb_total}
+        min_spend: {amount: 800, period: statement_month, scope: card}
+    exclusions: ["@sg_common"]
+    notes: >-
+      Needs S$800 of eligible spend in the statement month; total bonus cashback
+      capped at S$80 per statement month. Per-category sub-caps may apply - check
+      the T&Cs.
+    sources:
+      - https://www.citibank.com.sg/credit-cards/cashback/cash-back-card/
+      - https://blog.moneysmart.sg/credit-cards/citibank-cash-back-card-review
+    last_verified: 2026-12-07
+    confidence: low
+
+  generic:
+    name: Other card (base rate only - edit on Card terms page)
+    issuer: ""
+    bank: default
+    network: ""
+    reward_type: miles
+    annual_fee: null
+    first_year_free: false
+    fcy_fee_pct: 3.25
+    window_basis: posting_date
+    base: {rate: 0.4, block: 1}
+    bonuses: []
+    exclusions: ["@sg_common"]
+    notes: Placeholder for a card not in the catalog. Create an override with its real terms.
+    sources: []
+    last_verified: 2026-12-07
+    confidence: low

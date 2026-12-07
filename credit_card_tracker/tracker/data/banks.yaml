@@ -1,0 +1,75 @@
+# How long each bank takes to post a transaction, in BUSINESS days after the
+# transaction date (weekends and public holidays don't count).
+#
+# Banks don't publish these numbers. The figures below are starting estimates
+# from community reports (MileLion, SuiteSmile, SingSaver: "usually 1-3
+# business days, 2-4 days around month end, foreign currency longer").
+# Once you mark 5+ transactions on a card as posted (with the real posting
+# date), the tracker switches that card to YOUR measured median (p50) and
+# 90th percentile (p90) lag, which is far more accurate.
+#
+#   p50: typical lag   p90: lag that 9 in 10 transactions beat
+#   payment_due_days:  days from statement date to payment due date
+#   posts_on_saturday: whether the bank posts on Saturdays
+
+default:
+  name: Other bank
+  local: {p50: 2, p90: 3}
+  online: {p50: 2, p90: 4}
+  foreign: {p50: 3, p90: 6}
+  payment_due_days: 25
+  posts_on_saturday: false
+
+citi:
+  name: Citibank Singapore
+  local: {p50: 1, p90: 3}
+  online: {p50: 2, p90: 3}
+  foreign: {p50: 3, p90: 5}
+  payment_due_days: 25
+  posts_on_saturday: false
+  fee_waiver_tip: Ask through the Citi Mobile app chat or the hotline; waivers are commonly granted for active cards.
+
+dbs:
+  name: DBS / POSB
+  local: {p50: 1, p90: 3}
+  online: {p50: 2, p90: 4}
+  foreign: {p50: 3, p90: 6}
+  payment_due_days: 25
+  posts_on_saturday: false
+  fee_waiver_tip: DBS digibot (digibank app / iBanking > Card services) processes waiver requests instantly.
+
+uob:
+  name: UOB
+  local: {p50: 2, p90: 4}
+  online: {p50: 2, p90: 4}
+  foreign: {p50: 3, p90: 6}
+  payment_due_days: 25
+  posts_on_saturday: false
+  fee_waiver_tip: Request through the UOB TMRW app or the card hotline; mention your spend on the card.
+
+hsbc:
+  name: HSBC Singapore
+  local: {p50: 1, p90: 3}
+  online: {p50: 2, p90: 3}
+  foreign: {p50: 3, p90: 5}
+  payment_due_days: 25
+  posts_on_saturday: false
+  fee_waiver_tip: Use the HSBC app chat or phone banking.
+
+ocbc:
+  name: OCBC
+  local: {p50: 1, p90: 3}
+  online: {p50: 2, p90: 4}
+  foreign: {p50: 3, p90: 6}
+  payment_due_days: 25
+  posts_on_saturday: false
+  fee_waiver_tip: OCBC app > Cards > Request fee waiver, or phone banking.
+
+maybank:
+  name: Maybank Singapore
+  local: {p50: 2, p90: 4}
+  online: {p50: 2, p90: 4}
+  foreign: {p50: 3, p90: 6}
+  payment_due_days: 22
+  posts_on_saturday: false
+  fee_waiver_tip: Call the Maybank card hotline; spend-based waivers are common.
