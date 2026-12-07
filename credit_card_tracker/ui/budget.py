@@ -45,12 +45,12 @@ def page() -> None:
     with a:
         st.subheader("By person")
         st.dataframe([{"Person": k, "Spent": v} for k, v in sorted(mb.by_person.items(), key=lambda x: -x[1])],
-                     hide_index=True, use_container_width=True,
+                     hide_index=True, width="stretch",
                      column_config={"Spent": st.column_config.NumberColumn(format="S$%.2f")})
     with b:
         st.subheader("By card")
         st.dataframe([{"Card": k, "Spent": v} for k, v in sorted(mb.by_card.items(), key=lambda x: -x[1])],
-                     hide_index=True, use_container_width=True,
+                     hide_index=True, width="stretch",
                      column_config={"Spent": st.column_config.NumberColumn(format="S$%.2f")})
 
     st.subheader("Monthly spend, last 12 months")
@@ -66,10 +66,10 @@ def page() -> None:
     )
     budget_ticks = base.mark_tick(color=REFERENCE, thickness=2, size=30).encode(
         y=alt.Y("Budget:Q", scale=scale), tooltip=[alt.Tooltip("Budget:Q", format=",.2f", title="Budget (S$)")])
-    st.altair_chart((bars + budget_ticks).properties(height=280), use_container_width=True)
+    st.altair_chart((bars + budget_ticks).properties(height=280), width="stretch")
     st.caption("Bars: spending per month. Grey marks: that month's budget.")
     with st.expander("Table view"):
-        st.dataframe(hist, hide_index=True, use_container_width=True,
+        st.dataframe(hist, hide_index=True, width="stretch",
                      column_config={"Spent": st.column_config.NumberColumn(format="S$%.2f"),
                                     "Budget": st.column_config.NumberColumn(format="S$%.2f")})
 
@@ -86,7 +86,7 @@ def _edit_budgets(eng, month: str) -> None:
                                    value=float(s.get("month_overrides", {}).get(month, 0) or 0), step=100.0)
         cats = s.get("category_budgets", {}) or {}
         df = pd.DataFrame([{"Category": c, "Monthly budget": float(cats.get(c, 0) or 0)} for c in category_names()])
-        edited = st.data_editor(df, hide_index=True, use_container_width=True, disabled=["Category"],
+        edited = st.data_editor(df, hide_index=True, width="stretch", disabled=["Category"],
                                 column_config={"Monthly budget": st.column_config.NumberColumn(format="S$%.0f", min_value=0)})
         if st.form_submit_button("Save budgets", type="primary"):
             overrides = dict(s.get("month_overrides", {}) or {})

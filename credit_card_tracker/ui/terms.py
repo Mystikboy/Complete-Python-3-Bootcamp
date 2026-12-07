@@ -69,7 +69,7 @@ def page() -> None:
             "Needs option": r.requires_selection or "",
         })
     if rows:
-        st.dataframe(rows, hide_index=True, use_container_width=True)
+        st.dataframe(rows, hide_index=True, width="stretch")
     else:
         st.caption("No bonus rules - base rate on all eligible spend.")
     if t.min_spend:

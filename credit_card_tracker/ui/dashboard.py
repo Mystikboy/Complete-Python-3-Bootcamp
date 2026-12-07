@@ -76,5 +76,5 @@ def page() -> None:
                     eng.ledgers[t.card_id].period(eng.ledgers[t.card_id].primary_window_kind(), r.basis).end
                     if r else None),
             })
-        st.dataframe(rows, hide_index=True, use_container_width=True,
+        st.dataframe(rows, hide_index=True, width="stretch",
                      column_config={"Amount": st.column_config.NumberColumn(format="S$%.2f")})

@@ -88,3 +88,13 @@ def test_save_a_new_card_from_terms_page(demo):
 
     eng = Engine.from_repo(Repository(LocalFolderStorage(demo)))
     assert eng.catalog["my_test_card"].name == "My Test Card"
+
+
+def test_app_remembers_who_is_using_it_in_the_address(demo):
+    at = AppTest.from_file(str(ROOT / "app.py"), default_timeout=60)
+    at.query_params["me"] = "Spouse"
+    at.run()
+    assert not at.exception, at.exception
+    assert at.session_state.me == "Spouse"
+    at.sidebar.selectbox[0].select("Me").run()
+    assert at.query_params["me"] == "Me"

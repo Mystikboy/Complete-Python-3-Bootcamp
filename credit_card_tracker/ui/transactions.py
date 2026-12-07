@@ -111,7 +111,7 @@ def _list(eng) -> None:
                "the tracker each bank's real posting delay. Tick **MCC confirmed** once you've seen the MCC "
                "in your bank app; it's remembered for the merchant.")
     edited = st.data_editor(
-        df, hide_index=True, use_container_width=True, key="txn_editor",
+        df, hide_index=True, width="stretch", key="txn_editor",
         disabled=["id", "Card", "Est. posting", "Window ends", "Reward", "Rule"],
         column_config={
             "id": None,
@@ -177,7 +177,7 @@ def _import(eng) -> None:
     except Exception as exc:
         st.error(f"Could not read that file: {exc}")
         return
-    st.dataframe(df.head(), use_container_width=True)
+    st.dataframe(df.head(), width="stretch")
     cols = list(df.columns)
     none = "(none)"
 

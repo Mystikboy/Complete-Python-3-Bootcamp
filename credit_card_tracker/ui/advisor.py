@@ -75,7 +75,7 @@ def page() -> None:
     ok, why = ai_available()
     if m2.button("Ask Claude (web search)", disabled=not (merchant and ok), help=why or
                  "Searches the web for this merchant's MCC. Costs a few cents per lookup.",
-                 use_container_width=True):
+                 width="stretch"):
         with st.spinner("Searching..."):
             try:
                 cfg = st.session_state.cfg
@@ -147,7 +147,7 @@ def page() -> None:
                               None if holder == "Anyone" else holder)[0]
             rows.append({"MCC": f"{c.mcc} - {c.description}", "Best card": eng.card_label(best.card.id),
                          "Earns": reward_text(eng, best.card.id, best.reward), "Status": best.status})
-        st.dataframe(rows, hide_index=True, use_container_width=True)
+        st.dataframe(rows, hide_index=True, width="stretch")
 
     _unmet_overview(eng)
 
@@ -161,7 +161,7 @@ def _unmet_overview(eng) -> None:
             st.dataframe([{"Card": eng.card_label(t.card_id), "Requirement": t.label,
                            "Still needed": t.remaining, "Window": t.period.label,
                            "Days left": t.days_left(eng.today)} for t in ths],
-                         hide_index=True, use_container_width=True,
+                         hide_index=True, width="stretch",
                          column_config={"Still needed": st.column_config.NumberColumn(format="S$%.2f")})
         else:
             st.caption("All minimum spends are met (or none apply).")
@@ -169,5 +169,5 @@ def _unmet_overview(eng) -> None:
             st.markdown("**Bonus caps with room left**")
             st.dataframe([{"Card": eng.card_label(t.card_id), "Cap": t.label.split(": ", 1)[-1],
                            "Left": t.remaining, "Window": t.period.label} for t in caps],
-                         hide_index=True, use_container_width=True,
+                         hide_index=True, width="stretch",
                          column_config={"Left": st.column_config.NumberColumn(format="S$%.2f")})

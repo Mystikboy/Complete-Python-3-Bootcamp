@@ -54,7 +54,7 @@ def page() -> None:
         "Card": eng.card_label(d.card.id), "Statement": d.statement_date, "Due": d.due_date,
         "Days left": d.days_until, "Tracked spend on statement": d.statement_spend,
         "": "Due soon" if d.status == "soon" else "",
-    } for d in dues], hide_index=True, use_container_width=True, column_config={
+    } for d in dues], hide_index=True, width="stretch", column_config={
         "Statement": st.column_config.DateColumn(format="DD MMM YYYY"),
         "Due": st.column_config.DateColumn(format="DD MMM YYYY"),
         "Tracked spend on statement": st.column_config.NumberColumn(format="S$%.2f")})

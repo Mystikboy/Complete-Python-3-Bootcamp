@@ -66,10 +66,14 @@ st.session_state.cfg = cfg
 with st.sidebar:
     users = household.get("users") or ["Me"]
     if st.session_state.get("me") not in users:
-        st.session_state.me = users[0]
+        # ?me=<name> in the address lets each phone's home-screen icon open as that person
+        wanted = st.query_params.get("me")
+        st.session_state.me = wanted if wanted in users else users[0]
     st.selectbox("Who's using the app?", users, key="me")
+    if st.query_params.get("me") != st.session_state.me:
+        st.query_params["me"] = st.session_state.me
     st.caption(st.session_state.storage.describe())
-    if st.button("Reload shared data", icon=":material/sync:", use_container_width=True):
+    if st.button("Reload shared data", icon=":material/sync:", width="stretch"):
         st.rerun()
 
 pages = st.navigation(

@@ -40,7 +40,7 @@ Windows tick *Add python.exe to PATH*).
 **macOS / Linux:** run `./run_tracker.sh`.
 
 The first run creates a `.venv` folder and installs the packages. After that the
-app opens in your browser at <http://localhost:8501>.
+app opens in your browser. If it doesn't, go to <http://localhost:8501>.
 
 To do the same thing by hand:
 
@@ -99,15 +99,60 @@ by record on the next load, so nothing is lost, and moves the copy into
 `_merged_conflict_copies/`. Deletions are kept as tombstones, so a deleted
 transaction doesn't come back.
 
-**Using it from a phone:** while the app runs on a home computer, Streamlit
-prints a *Network URL* that works on your home Wi-Fi. Set an app password first
-(`TRACKER_APP_PASSWORD`, see below). For access from anywhere, use the hosted
-option.
+### Using it on your phones (anywhere)
+
+Leave the app running on a home computer and reach it from your phones through
+[Tailscale](https://tailscale.com), a free private network that links only your
+own devices. Nothing is opened to the internet. The data stays in your OneDrive
+folder exactly as above.
+
+1. **On the home computer:**
+   - Install Tailscale from [tailscale.com/download](https://tailscale.com/download)
+     and sign in (Google, Microsoft or Apple account).
+   - Note the computer's name on the Tailscale *Machines* page, e.g. `home-pc`.
+2. **Start the tracker** (`run_tracker.bat` / `run_tracker.sh`) and leave the
+   window open. If Windows asks whether Python may use the network, tick
+   **Private networks** and click **Allow** (on a Mac, click **Allow** for
+   incoming connections).
+3. **On each phone:**
+   - Install the Tailscale app (App Store / Google Play).
+   - Sign in: you with the same account as on the computer. For your spouse,
+     send an invite from the Tailscale admin console (*Users → Invite external
+     users*); they accept it and sign in with their own account.
+   - Switch Tailscale **on**.
+4. **On each phone, open the app in the browser:**
+   - Go to `http://home-pc:8501/?me=Me` (or `?me=Spouse`, using the names on
+     Settings). The app then opens as that person.
+   - Add it to the home screen: iPhone Safari → Share → **Add to Home Screen**;
+     Android Chrome → ⋮ → **Add to Home screen**.
+   - The page menu is behind **»** at the top left.
+5. **Keep the computer available:**
+   - Stop it sleeping while plugged in:
+     - Windows: Settings → System → Power & battery → *Screen and sleep* →
+       sleep *Never* when plugged in.
+     - Mac: System Settings → Battery (or Energy) → *Prevent automatic sleeping…*
+   - To start the tracker automatically: on Windows, press Win+R, type
+     `shell:startup` and put a shortcut to `run_tracker.bat` in that folder; on
+     a Mac, copy `run_tracker.sh` to `run_tracker.command` and add that to
+     System Settings → General → *Login Items*.
+
+If the phone can't connect, check that Tailscale is switched on on both the
+phone and the computer. On Windows, also open Settings → Network & internet and
+make sure the *Tailscale* network is set to **Private**.
+
+Only on home Wi-Fi? Skip Tailscale: Streamlit prints a *Network URL*
+(e.g. `http://192.168.1.20:8501`) that phones on the same Wi-Fi can open.
 
 ### Optional: hosted web app (Streamlit Community Cloud + OneDrive API)
 
 In this mode one hosted copy of the app talks to OneDrive directly through
-Microsoft Graph. You both open the same web address.
+Microsoft Graph. You both open the same web address, and no computer has to stay
+on. The trade-offs:
+- free Community Cloud apps sleep after about 12 hours without visitors, and
+  take a little while to wake;
+- after each restart someone signs in to OneDrive again;
+- Microsoft requires a free Azure account (with its own directory) to register
+  the app.
 
 1. **Register an app with Microsoft** (free; needs a free Azure account).
    - Go to [portal.azure.com](https://portal.azure.com) → *Microsoft Entra ID* → *App registrations* → *New registration*.

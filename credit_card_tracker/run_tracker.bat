@@ -6,6 +6,7 @@ if not exist ".venv\Scripts\streamlit.exe" (
   ".venv\Scripts\python.exe" -m pip install --upgrade pip
   ".venv\Scripts\python.exe" -m pip install -r requirements.txt || goto :error
 )
+start "" powershell -NoProfile -WindowStyle Hidden -Command "Start-Sleep 5; Start-Process 'http://localhost:8501'"
 ".venv\Scripts\streamlit.exe" run app.py %*
 goto :eof
 :error
