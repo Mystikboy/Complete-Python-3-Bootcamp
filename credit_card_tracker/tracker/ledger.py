@@ -165,6 +165,11 @@ class CardLedger:
     def primary_window_kind(self) -> str:
         return self._window_kinds()[0]
 
+    def _spend_kinds(self) -> list[str]:
+        # each window kind once: the custom period is usually statement_month too,
+        # and listing it twice would count every purchase twice
+        return list(dict.fromkeys(("statement_month", "calendar_month", self.card.custom_period or "statement_month")))
+
     # ---- minimum spend ---------------------------------------------------
     def _min_keys(self, status: str, rule: BonusRule | None, basis: date) -> list[tuple[str, str, str]]:
         if status == "excluded":
@@ -214,7 +219,7 @@ class CardLedger:
                     res.window_risk = True
             for key in self._min_keys(status, rule, basis):
                 self.min_totals[key] = self.min_totals.get(key, 0.0) + t.amount
-            for kind in ("statement_month", "calendar_month", self.card.custom_period or "statement_month"):
+            for kind in self._spend_kinds():
                 pk = (kind, self.period(kind, basis).key)
                 self.spend_by_period[pk] = self.spend_by_period.get(pk, 0.0) + t.amount
                 if t.status != "posted":
@@ -434,7 +439,7 @@ class CardLedger:
         status, rule = self.terms.classify(p, self.selections)
         for key in self._min_keys(status, rule, basis):
             self.min_totals[key] = self.min_totals.get(key, 0.0) + p.amount
-        for kind in ("statement_month", "calendar_month", self.card.custom_period or "statement_month"):
+        for kind in self._spend_kinds():
             pk = (kind, self.period(kind, basis).key)
             self.spend_by_period[pk] = self.spend_by_period.get(pk, 0.0) + p.amount
         if ev.status == "bonus" and rule is not None:

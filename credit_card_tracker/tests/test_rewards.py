@@ -147,3 +147,14 @@ def test_user_override_and_validation():
         assert "window_basis" in str(exc)
     else:
         raise AssertionError("expected ValueError")
+
+
+def test_statement_spend_is_counted_once(citi):
+    citi.custom_max_spend = 1000
+    eng = make_engine([citi], [txn(citi, date(2026, 12, 1), 300)])
+    led = eng.ledgers["citi"]
+    key = ("statement_month", led.period("statement_month", date(2026, 12, 5)).key)
+    assert led.spend_by_period[key] == 300
+    from tracker.thresholds import card_thresholds
+    limit = next(t for t in card_thresholds(eng, "citi") if t.kind == "custom_max")
+    assert limit.used == 300

@@ -4,12 +4,58 @@ A household expense tracker built around how Singapore credit cards actually
 earn rewards. For each purchase it tells you which card to use. It tracks every
 card's spend window, bonus caps and minimum spend. It reminds you to ask for
 annual-fee waivers in time and keeps the household budget on track. You and your
-spouse share one data folder in OneDrive.
+spouse share one data folder in OneDrive, or skip the computer entirely and use
+the [phone-only version](#phone-only-version-no-computer-needed).
 
 > **Assumptions:** Singapore dollars, Singapore public holidays and Singapore
 > card terms (Citi, DBS, UOB, HSBC, OCBC, Maybank). The currency label is
 > hard-coded as `S$`. Holidays and every card rule can be changed: see
 > [Settings](#settings-reference) and [Card terms](#keeping-card-terms-current).
+
+---
+
+## Phone-only version (no computer needed)
+
+`phone/` is the same tracker as a single web page that Claude hosts. It's
+published to your Claude account as **Card Tracker**: find it in your
+Claude artifacts list. Open it on your phone and add it to your home screen.
+Nothing to install, no OneDrive, no GitHub.
+
+- **Same answers as the desktop app.** `phone/engine.js` is a line-by-line port
+  of `tracker/`. `tests/test_phone_parity.py` runs both engines on the same
+  ten-card household on four different dates. The cards cover every rule type:
+  spend and cashback caps, minimum spend, chosen categories, and
+  transaction-date windows with grace days. The data also includes refunds,
+  foreign spend and public holidays. The test checks that every reward,
+  window, warning, alert, review verdict and calendar entry matches exactly.
+- **Shared with your spouse.** On claude.ai open the page, tap **Share**, add
+  your spouse's email with **Contributor** access. You both see and edit the
+  same cards and spending, live. Each of you picks "which one am I" (private to
+  you), so new spending is marked as yours.
+- **Ask Claude** on the *Which card?* screen suggests the MCC for a merchant the
+  built-in list doesn't know. Claude can't browse from the page, so treat it as
+  a best guess and confirm on your statement. "Remember for this merchant"
+  saves the answer for both of you.
+- **Backups.** *Setup → Save a backup* writes a `.json` file in the same format as
+  the desktop app's export, so you can move data either way. *Restore or import*
+  reads a desktop backup too. Fees and Setup can also save a calendar (`.ics`)
+  with annual-fee, payment and welcome-offer reminders.
+- **Card terms.** The page uses the catalog in `tracker/data/cards.yaml`. To
+  refresh terms, ask Claude in a chat to check the latest T&Cs and update the
+  Card Tracker page. Claude can save corrected rules into the page's own data.
+  *Card terms → Edit rules* does the same by hand.
+- **Not in the phone version:** bank CSV import, the daily email digest, the
+  T&C page-change monitor and the app password (Claude's sharing controls
+  who can open it).
+
+When you change anything in `tracker/data/`, rebuild the page's data file and
+republish:
+
+```bash
+python scripts/build_phone_data.py          # writes phone/data.js
+python -m pytest tests/test_phone_parity.py # needs Node.js; JS == Python
+node tests/phone_e2e.js backup.json shots/  # phone-sized browser test (needs Playwright)
+```
 
 ---
 
@@ -377,7 +423,8 @@ credit_card_tracker/
 │   ├── thresholds.py, budget.py, fees.py, review.py, alerts.py, ics.py
 │   ├── mcc_lookup.py, ai_lookup.py, importer.py, tnc_monitor.py
 │   └── data/              cards.yaml, banks.yaml, merchants.yaml, categories.yaml, mcc_codes.csv
-├── scripts/               seed_demo.py, daily_digest.py, build_mcc_table.py
+├── phone/                 the phone-only page: index.html, app.js (screens), engine.js (port of tracker/), data.js (generated)
+├── scripts/               seed_demo.py, daily_digest.py, build_mcc_table.py, build_phone_data.py
 ├── tests/                 pytest suite (engine + every page through Streamlit's AppTest)
 ├── TERMS_CHANGELOG.md     every catalog change and its source
 └── THIRD_PARTY_NOTICES.md
