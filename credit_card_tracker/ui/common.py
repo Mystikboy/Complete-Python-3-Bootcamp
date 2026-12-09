@@ -78,6 +78,8 @@ def threshold_row(th: Threshold, today: date) -> None:
             bits.append(":red[Limit reached]")
         else:
             bits.append(f"{money(th.remaining)} left")
+    elif th.kind == "fee_waiver":
+        bits.append(":green[Fee waived this month]" if th.status == "met" else f":orange[{th.note}]")
     else:
         bits.append(":green[Met]" if th.status == "met" else f":orange[{money(th.remaining)} to go]")
     bits.append(f"{th.days_left(today)} day(s) left in window")

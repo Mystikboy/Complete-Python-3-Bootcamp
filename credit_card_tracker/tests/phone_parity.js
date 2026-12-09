@@ -9,6 +9,7 @@ const PURCHASES = [
   [95.0, 'Shell', '5541', 'contactless_card', false], [1200.0, 'Courts', '5732', 'in_person', false],
   [60.0, 'Town Council', '9399', 'online', false], [32.4, 'Grab rides', '4121', 'online', false],
   [1000.0, 'Marriott Tokyo', '3509', 'in_person', true], [210.0, 'Sephora', '5977', 'mobile_contactless', false],
+  [380.0, 'Sheng Siong', '5411', 'in_person', false], [25.0, 'Toast Box', '5814', 'in_person', false],
 ];
 const MERCHANTS = ['Starbucks Raffles Place', 'SINGAPORE AIRLINES', 'Grab*Food', 'NTUC FairPrice Xtra',
   'Unknown Dental Clinic Pte Ltd', 'Hilton Garden Inn', 'some random thing', 'Shopee SG', 'AXS top up', 'My saved cafe'];

@@ -73,3 +73,21 @@ maybank:
   payment_due_days: 22
   posts_on_saturday: false
   fee_waiver_tip: Call the Maybank card hotline; spend-based waivers are common.
+
+dcs:
+  name: DCS Card Centre
+  local: {p50: 2, p90: 3}
+  online: {p50: 2, p90: 4}
+  foreign: {p50: 3, p90: 6}
+  payment_due_days: 25
+  posts_on_saturday: false
+  fee_waiver_tip: The Ultimate card's monthly fee waives itself in any calendar month with 8 transactions or S$800 spend; otherwise call DCS customer service.
+
+mari:
+  name: MariBank
+  local: {p50: 1, p90: 2}
+  online: {p50: 1, p90: 3}
+  foreign: {p50: 2, p90: 4}
+  payment_due_days: 25
+  posts_on_saturday: false
+  fee_waiver_tip: No annual fee on the Mari Credit Card.

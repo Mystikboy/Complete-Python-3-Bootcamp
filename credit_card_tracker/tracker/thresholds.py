@@ -6,13 +6,14 @@ from dataclasses import dataclass
 from datetime import date
 
 from .engine import Engine
+from .fees import monthly_fee_free, monthly_fee_waived
 from .periods import Period, previous_period
 
 
 @dataclass
 class Threshold:
     card_id: str
-    kind: str  # cap | min | custom_min | custom_max | welcome
+    kind: str  # cap | min | custom_min | custom_max | welcome | fee_waiver
     label: str
     period: Period
     used: float
@@ -20,6 +21,7 @@ class Threshold:
     pending: float = 0.0  # part of ``used`` that hasn't posted yet
     at_risk: float = 0.0  # pending spend that could still slip into the next window
     note: str = ""
+    met: bool | None = None  # set when "met" isn't simply used >= limit (fee waivers)
 
     @property
     def remaining(self) -> float:
@@ -31,6 +33,8 @@ class Threshold:
 
     @property
     def status(self) -> str:
+        if self.met is not None:
+            return "met" if self.met else "unmet"
         if self.kind in ("cap", "custom_max"):
             if self.used >= self.limit - 1e-9:
                 return "full" if self.kind == "cap" else "over"
@@ -70,13 +74,21 @@ def card_thresholds(engine: Engine, card_id: str, on: date | None = None) -> lis
             continue
         if rule.cap and rule.cap.group not in seen_groups:
             seen_groups.add(rule.cap.group)
-            period, used, limit = led.cap_status(rule, today)  # type: ignore[misc]
-            pending, risk = _pending_in(engine, card_id, rule.group, period, rule.cap.period)
-            unit = "bonus cashback" if rule.cap.unit == "reward" else "bonus spend"
             labels = [r.label for r in terms.bonuses if r.cap and r.cap.group == rule.cap.group]
+            eff = rule
+            tiers = [r for r in terms.bonuses if r.cap and r.cap.group == rule.cap.group
+                     and not (r.requires_selection and r.requires_selection not in led.selections)]
+            if len({r.min_spend.amount if r.min_spend else 0.0 for r in tiers}) > 1:
+                # spend tiers share one cap group: show the tier in effect (or the first to reach)
+                eff = next((r for r in tiers if led._min_met(r, today)), tiers[-1])
+                labels = [eff.label]
+            period, used, limit = led.cap_status(eff, today)  # type: ignore[misc]
+            pending, risk = _pending_in(engine, card_id, eff.group, period, eff.cap.period)  # type: ignore[union-attr]
+            spend_cap = eff.cap.unit == "spend"  # type: ignore[union-attr]
+            unit = "bonus spend" if spend_cap else "bonus cashback"
             out.append(
                 Threshold(card_id, "cap", f"Cap ({unit}): " + " / ".join(labels), period, used, limit,
-                          pending if rule.cap.unit == "spend" else 0.0, risk if rule.cap.unit == "spend" else 0.0)
+                          pending if spend_cap else 0.0, risk if spend_cap else 0.0)
             )
         for m in led.min_statuses(rule, today) if (rule.min_spend or terms.min_spend) else []:
             key = (m.label, m.period.key)
@@ -95,6 +107,21 @@ def card_thresholds(engine: Engine, card_id: str, on: date | None = None) -> lis
         out.append(Threshold(card_id, "custom_min", "Your minimum target", cp, spent, card.custom_min_spend, pend))
     if card.custom_max_spend:
         out.append(Threshold(card_id, "custom_max", "Your spending limit", cp, spent, card.custom_max_spend, pend))
+
+    mf = terms.monthly_fee
+    if mf and (mf.waive_txns or mf.waive_spend):
+        mp = led.period("calendar_month", today)
+        if not monthly_fee_free(card, mf, mp.start):
+            count, spend = led.usage(mp)
+            conds = ([f"{mf.waive_txns} transactions"] if mf.waive_txns else []) + \
+                ([f"S${mf.waive_spend:,.0f} spend"] if mf.waive_spend else [])
+            note = f"{count} of {mf.waive_txns} transactions" if mf.waive_txns else f"{count} transactions"
+            if mf.waive_spend:
+                note += f" and S${spend:,.0f} of S${mf.waive_spend:,.0f} spend"
+            note += f" so far; either one waives the S${mf.amount:,.2f} fee for {mp.label}."
+            used, limit = (spend, mf.waive_spend) if mf.waive_spend else (float(count), float(mf.waive_txns))
+            out.append(Threshold(card_id, "fee_waiver", "Monthly fee waiver: " + " or ".join(conds), mp, used, limit,
+                                 note=note, met=monthly_fee_waived(mf, count, spend)))
 
     if card.welcome_min_spend and card.welcome_deadline and today <= card.welcome_deadline:
         start = card.approved_date or date.min

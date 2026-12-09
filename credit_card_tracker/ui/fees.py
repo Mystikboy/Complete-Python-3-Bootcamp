@@ -11,7 +11,8 @@ from tracker.storage import LocalFolderStorage
 from .common import engine, money, repo
 
 BADGE = {"upcoming": ":orange-badge[Due soon]", "billed": ":red-badge[Billed - ask for waiver]",
-         "later": ":gray-badge[Later]", "resolved": ":green-badge[Done]", "none": ":gray-badge[No date]"}
+         "later": ":gray-badge[Later]", "resolved": ":green-badge[Done]", "none": ":gray-badge[No date]",
+         "no_fee": ":green-badge[No annual fee]"}
 OUTCOMES = {"waived": "Waived", "paid": "Paid", "paid_for_bonus": "Paid (got renewal bonus)",
             "cancelled": "Cancelled the card"}
 

@@ -65,6 +65,9 @@ def collect_alerts(engine: Engine, fee_events: list[FeeEvent]) -> list[Alert]:
                 f"Only S${th.remaining:,.0f} of bonus cap left ({th.period.label})."
             out.append(Alert("warning" if th.status == "full" else "info", f"{th.label.split(':')[0]}: {label}",
                              msg, th.card_id, "cap"))
+        elif th.kind == "fee_waiver" and th.status == "unmet" and days <= 10:
+            out.append(Alert("urgent" if days <= 3 else "warning", f"Avoid the monthly fee: {label}",
+                             f"{th.note} {days} day(s) left.", th.card_id, "fee"))
         elif th.kind == "custom_max" and th.status in ("warn", "over"):
             out.append(Alert("warning", f"Your limit on {label}",
                              f"S${th.used:,.0f} of S${th.limit:,.0f} ({th.period.label}).", th.card_id, "custom"))

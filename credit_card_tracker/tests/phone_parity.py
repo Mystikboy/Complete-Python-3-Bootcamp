@@ -35,6 +35,8 @@ PURCHASES = [  # amount, merchant, mcc, channel, foreign
     (32.4, "Grab rides", "4121", "online", False),
     (1000.0, "Marriott Tokyo", "3509", "in_person", True),
     (210.0, "Sephora", "5977", "mobile_contactless", False),
+    (380.0, "Sheng Siong", "5411", "in_person", False),
+    (25.0, "Toast Box", "5814", "in_person", False),
 ]
 MERCHANTS = ["Starbucks Raffles Place", "SINGAPORE AIRLINES", "Grab*Food", "NTUC FairPrice Xtra",
              "Unknown Dental Clinic Pte Ltd", "Hilton Garden Inn", "some random thing", "Shopee SG",
@@ -61,6 +63,17 @@ def seed(folder: Path, today: date) -> Repository:
                    selected_categories=["dining"], annual_fee_amount=0, annual_fee_date=today + timedelta(days=5)),
         WalletCard(catalog_id="citi_cashback_plus", nickname="CB+", holder="Spouse", statement_day=18,
                    annual_fee_date=today + timedelta(days=30), approved_date=date(2025, 1, 1)),
+        # spend tiers, a monthly fee, a debit card, an FCY cap, spend caps, transaction-date windows
+        WalletCard(catalog_id="maybank_fnf", nickname="F&F", holder="Spouse", statement_day=3,
+                   selected_categories=["dining", "groceries", "commute"], approved_date=date(2024, 5, 5)),
+        WalletCard(catalog_id="dcs_ultimate", nickname="DCS", holder="Me", statement_day=9,
+                   approved_date=today - timedelta(days=400)),
+        WalletCard(catalog_id="mari_credit_card", nickname="Mari", holder="Me", statement_day=27),
+        WalletCard(catalog_id="dbs_travellah", nickname="TravelLah", holder="Spouse", statement_day=1),
+        WalletCard(catalog_id="dbs_live_fresh", nickname="Live Fresh", holder="Me", statement_day=14,
+                   annual_fee_date=today + timedelta(days=40)),
+        WalletCard(catalog_id="maybank_xl_cashback", nickname="XL CB", holder="Spouse", statement_day=20,
+                   approved_date=date(2025, 9, 9)),
     ]
     repo.upsert_many(extra)
     plan = [  # card index, days back, amount, merchant, mcc, channel, foreign, posted lag
@@ -79,6 +92,27 @@ def seed(folder: Path, today: date) -> Repository:
         (3, 15, 128.8, "Sushi Tei", "5812", "contactless_card", False, 1),
         (3, 4, 333.33, "Lazada", "5262", "online", False, None),
         (4, 7, 42.42, "Watsons", "5912", "mobile_contactless", False, 1),
+        (5, 45, 900.0, "Din Tai Fung", "5812", "in_person", False, 2),
+        (5, 44, 800.0, "Sheng Siong", "5411", "in_person", False, 1),
+        (5, 20, 300.0, "Grab", "4121", "online", False, 1),
+        (5, 10, 450.0, "Cold Storage", "5411", "mobile_contactless", False, 1),
+        (5, 2, 120.0, "Paradise Dynasty", "5812", "in_person", False, None),
+        (6, 70, 30.0, "Kopitiam", "5814", "contactless_card", False, 1),
+        (6, 35, 900.0, "Courts", "5732", "in_person", False, 2),
+        (6, 8, 30.0, "Starbucks", "5814", "contactless_card", False, 1),
+        (6, 7, 25.0, "Cheers", "5499", "contactless_card", False, 1),
+        (6, 5, 60.0, "Guardian", "5912", "contactless_card", False, 1),
+        (6, 3, 40.0, "AXS top up", "5999", "online", False, None),
+        (7, 12, 1300.0, "Tokyo Hotel", "7011", "in_person", True, 3),
+        (7, 9, 400.0, "Uniqlo Tokyo", "5651", "in_person", True, 3),
+        (7, 4, 85.0, "Kopitiam", "5814", "contactless_card", False, None),
+        (8, 11, 200.0, "Osaka 7-Eleven", "5499", "in_person", True, 3),
+        (9, 25, 700.0, "Zalora", "5651", "online", False, 2),
+        (9, 15, 250.0, "Gojek", "4121", "online", False, 1),
+        (9, 1, 90.0, "Popular", "5942", "in_person", False, None),
+        (10, 14, 450.0, "Klook", "4722", "online", False, 2),
+        (10, 6, 120.0, "Golden Village", "7832", "online", False, 1),
+        (10, 0, 35.0, "Toast Box", "5814", "in_person", False, None),
     ]
     txns = []
     for idx, back, amt, merchant, mcc, ch, fx, lag in plan:

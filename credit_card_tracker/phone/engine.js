@@ -195,6 +195,12 @@ function parseCard(id, raw, sets) {
   });
   const basis = raw.window_basis || 'posting_date';
   if (!['posting_date', 'transaction_date'].includes(basis)) throw new Error(`${id}: window_basis must be posting_date or transaction_date`);
+  const cardType = raw.card_type || 'credit';
+  if (!['credit', 'debit'].includes(cardType)) throw new Error(`${id}: card_type must be credit or debit`);
+  const mfRaw = raw.monthly_fee;
+  const monthlyFee = mfRaw ? { amount: Number(mfRaw.amount), waive_txns: parseInt(mfRaw.waive_txns || 0, 10),
+    waive_spend: Number(mfRaw.waive_spend || 0), free_months: parseInt(mfRaw.free_months || 0, 10) } : null;
+  if (monthlyFee && !isFinite(monthlyFee.amount)) throw new Error(`${id}: monthly_fee needs a numeric amount`);
   const t = {
     id, name: raw.name || id, issuer: raw.issuer || '', bank: raw.bank || 'default', network: raw.network || '',
     reward_type: raw.reward_type || 'miles',
@@ -207,18 +213,21 @@ function parseCard(id, raw, sets) {
     selectable_categories: [...(raw.selectable_categories || [])], max_selections: parseInt(raw.max_selections || 0, 10),
     notes: String(raw.notes || '').trim(), sources: [...(raw.sources || [])],
     last_verified: dn(raw.last_verified), confidence: raw.confidence || 'low', raw, overridden: false,
+    card_type: cardType, monthly_fee: monthlyFee,
   };
   t.unit = { miles: 'miles', cashback: '$', points: 'pts' }[t.reward_type] || '';
   t.rateLabel = r => t.reward_type === 'cashback' ? `${(r * 100).toFixed(2)}%`.replace('.00%', '%') : `${r} ${t.reward_type === 'miles' ? 'mpd' : 'pts/$'}`;
   t.isExcluded = mcc => !!mcc && t.exclusions.has(mcc);
+  // every matching rule, top spend tier first; the first whose minimum is met applies
+  t.candidates = (p, selections) => {
+    if (t.isExcluded(p.mcc)) return [];
+    const chosen = new Set(selections || []);
+    return bonuses.filter(rule => !(rule.requires_selection && !chosen.has(rule.requires_selection)) && rule.matches(p));
+  };
   t.classify = (p, selections) => {
     if (t.isExcluded(p.mcc)) return ['excluded', null];
-    const chosen = new Set(selections || []);
-    for (const rule of bonuses) {
-      if (rule.requires_selection && !chosen.has(rule.requires_selection)) continue;
-      if (rule.matches(p)) return ['bonus', rule];
-    }
-    return ['base', null];
+    const c = t.candidates(p, selections);
+    return c.length ? ['bonus', c[0]] : ['base', null];
   };
   t.baseRateFor = p => (p.foreign_currency && t.fcy_base_rate !== null ? t.fcy_base_rate : t.base_rate);
   t.earn = (amount, rate) => {
@@ -379,10 +388,16 @@ class CardLedger {
     Object.assign(this, { card, terms, estimator, today, settings: settings || {} });
     this.selections = new Set(card.selected_categories || []);
     this.results = []; this.capUsed = new Map(); this.minTotals = new Map(); this.spend = new Map(); this.pending = new Map();
-    this.cardMinSpecs = []; const seen = new Set();
+    this.cardMinSpecs = []; const seen = new Set(), amounts = new Map();
     for (const spec of [terms.min_spend, ...terms.bonuses.filter(r => r.min_spend).map(r => r.min_spend)]) {
-      if (spec && (spec === terms.min_spend || spec.scope === 'card') && !seen.has(spec.period)) { seen.add(spec.period); this.cardMinSpecs.push(spec); }
+      if (spec && (spec === terms.min_spend || spec.scope === 'card')) {
+        if (!amounts.has(spec.period)) amounts.set(spec.period, new Set());
+        amounts.get(spec.period).add(spec.amount);
+        if (!seen.has(spec.period)) { seen.add(spec.period); this.cardMinSpecs.push(spec); }
+      }
     }
+    // periods with more than one card-wide minimum = spend tiers (e.g. S$800 / S$1,600)
+    this.tieredPeriods = new Set([...amounts].filter(([, v]) => v.size > 1).map(([k]) => k));
   }
   period(kind, d) { return periodFor(kind, d, this.card.statement_day, this.card._approved); }
   basis(d, posting) {
@@ -406,11 +421,13 @@ class CardLedger {
   }
   primaryWindowKind() { return this.windowKinds()[0]; }
   spendKinds() { return [...new Set(['statement_month', 'calendar_month', this.card.custom_period || 'statement_month'])]; }
-  minKeys(status, rule, basis) {
+  minKeys(status, rules, basis) {
     if (status === 'excluded') return [];
     const keys = this.cardMinSpecs.map(s => `card|${s.period}|${this.period(s.period, basis).key}`);
-    if (rule && rule.min_spend && ['rule', 'group'].includes(rule.min_spend.scope))
-      keys.push(`${rule.group}|${rule.min_spend.period}|${this.period(rule.min_spend.period, basis).key}`);
+    for (const rule of rules) if (rule.min_spend && ['rule', 'group'].includes(rule.min_spend.scope)) {
+      const key = `${rule.group}|${rule.min_spend.period}|${this.period(rule.min_spend.period, basis).key}`;
+      if (!keys.includes(key)) keys.push(key);
+    }
     return keys;
   }
   specsFor(rule) {
@@ -423,7 +440,9 @@ class CardLedger {
     return this.specsFor(rule).map(([scope, spec]) => {
       const p = this.period(spec.period, basis);
       const cur = this.minTotals.get(`${scope}|${spec.period}|${p.key}`) || 0;
-      return minStatus(scope === 'card' ? 'Card minimum spend' : `Minimum for ${rule.label}`, p, spec.amount, cur, extra ? cur + extra : null);
+      const label = scope !== 'card' ? `Minimum for ${rule.label}`
+        : this.tieredPeriods.has(spec.period) ? `Card minimum spend (${money(spec.amount, 0)} tier)` : 'Card minimum spend';
+      return minStatus(label, p, spec.amount, cur, extra ? cur + extra : null);
     });
   }
   minMet(rule, basis) { return this.minStatuses(rule, basis).every(m => m.met); }
@@ -439,9 +458,10 @@ class CardLedger {
       const posting = this.estimator.forTxn(t);
       const [basis, late] = this.basis(t._d, posting);
       const [status, rule] = this.terms.classify(t, this.selections);
-      const r = { txn: t, posting, basis, basis_late: late, status, rule, bonus_spend: 0, base_spend: 0, reward: 0, provisional: false, window_risk: false, note: '' };
+      const r = { txn: t, posting, basis, basis_late: late, status, rule, bonus_spend: 0, base_spend: 0, reward: 0, provisional: false, window_risk: false, note: '',
+        candidates: this.terms.candidates(t, this.selections) };
       for (const k of new Set(this.windowKinds())) if (this.period(k, basis).key !== this.period(k, late).key) r.window_risk = true;
-      for (const key of this.minKeys(status, rule, basis)) this.add(this.minTotals, key, t.amount);
+      for (const key of this.minKeys(status, r.candidates, basis)) this.add(this.minTotals, key, t.amount);
       for (const kind of this.spendKinds()) {
         const pk = `${kind}|${this.period(kind, basis).key}`;
         this.add(this.spend, pk, t.amount);
@@ -458,11 +478,14 @@ class CardLedger {
     const t = r.txn, terms = this.terms, baseRate = terms.baseRateFor(t);
     if (r.status === 'excluded') { r.note = 'MCC excluded from rewards'; return; }
     if (r.status === 'base' || !r.rule) { r.base_spend = t.amount; r.reward = terms.earn(t.amount, baseRate); return; }
-    const rule = r.rule;
-    if (!this.minMet(rule, r.basis)) {
+    const cands = r.candidates.length ? r.candidates : [r.rule];
+    const rule = cands.find(c => this.minMet(c, r.basis)) || null;
+    if (!rule) { // no tier qualifies; report the lowest (the nearest to reach)
+      r.rule = cands[cands.length - 1];
       r.status = 'bonus_min_unmet'; r.base_spend = t.amount; r.reward = terms.earn(t.amount, baseRate);
-      r.provisional = this.periodOpen(rule, r.basis); r.note = 'Minimum spend not met for this window'; return;
+      r.provisional = this.periodOpen(r.rule, r.basis); r.note = 'Minimum spend not met for this window'; return;
     }
+    r.rule = rule;
     r.provisional = this.periodOpen(rule, r.basis);
     const [bs, reward] = this.capped(rule, t.amount, baseRate, r.basis, true);
     r.bonus_spend = bs; r.base_spend = t.amount - bs; r.reward = reward;
@@ -493,6 +516,10 @@ class CardLedger {
     const p = this.period(rule.cap.period, d);
     return [p, this.capUsed.get(`${rule.cap.group}|${p.key}`) || 0, rule.cap.amount];
   }
+  usage(period) {
+    const rs = this.results.filter(r => r.status !== 'excluded' && period.contains(r.basis));
+    return [rs.filter(r => r.txn.amount > 0).length, rs.reduce((s, r) => s + r.txn.amount, 0)];
+  }
   totalReward(start, end) {
     return this.results.filter(r => (start == null || r.basis >= start) && (end == null || r.basis <= end)).reduce((s, r) => s + r.reward, 0);
   }
@@ -509,13 +536,27 @@ class CardLedger {
     if (status === 'excluded') { reward = potential = 0; warnings.push(`MCC ${p.mcc} is excluded from rewards on this card.`); }
     else if (status === 'base' || !rule) { reward = potential = terms.earn(p.amount, baseRate); }
     else {
-      mins = this.minStatuses(rule, basis, p.amount);
+      const cands = terms.candidates(p, this.selections);
+      let chosen = null;
+      for (const cand of cands) {
+        const ms = this.minStatuses(cand, basis, p.amount);
+        if (ms.every(m => (m.after === null ? m.current : m.after) >= m.required - EPS)) { chosen = cand; mins = ms; break; }
+      }
+      rule = chosen || cands[cands.length - 1];
+      if (!chosen) mins = this.minStatuses(rule, basis, p.amount);
       if (rule.cap) { const [, used, limit] = this.capStatus(rule, basis); capLimit = limit; capHeadroom = Math.max(limit - used, 0); }
       let bonusReward;
       [bonusSpend, bonusReward] = this.capped(rule, p.amount, baseRate, basis, false);
-      if (mins.every(m => (m.after === null ? m.current : m.after) >= m.required - EPS)) {
+      if (chosen) {
         status = 'bonus'; reward = potential = bonusReward; rateApplied = rule.rate;
         good.push(`Earns ${terms.rateLabel(rule.rate)}: ${rule.label}.`);
+        const top = cands[0];
+        if (top !== rule) { // a lower spend tier applies; say what the next one needs
+          potential = this.capped(top, p.amount, baseRate, basis, false)[1];
+          const short = this.minStatuses(top, basis, p.amount).find(m => m.shortfall_after > EPS);
+          if (short && top.rate > rule.rate + EPS)
+            info.push(`${money(short.shortfall_after)} more card spend by ${fmt(short.period.end, '%d %b')} lifts this to ${terms.rateLabel(top.rate)} (${top.label}).`);
+        }
       } else {
         status = 'bonus_min_unmet'; reward = terms.earn(p.amount, baseRate); potential = bonusReward;
         for (const m of mins) if (m.shortfall_after > EPS)
@@ -560,10 +601,10 @@ class CardLedger {
   }
   commit(p, d) {
     const ev = this.evaluate(p, d), basis = ev.basis;
-    const [status, rule] = this.terms.classify(p, this.selections);
-    for (const key of this.minKeys(status, rule, basis)) this.add(this.minTotals, key, p.amount);
+    const [status] = this.terms.classify(p, this.selections);
+    for (const key of this.minKeys(status, this.terms.candidates(p, this.selections), basis)) this.add(this.minTotals, key, p.amount);
     for (const kind of this.spendKinds()) this.add(this.spend, `${kind}|${this.period(kind, basis).key}`, p.amount);
-    if (ev.status === 'bonus' && rule) this.capped(rule, p.amount, this.terms.baseRateFor(p), basis, true);
+    if (ev.status === 'bonus' && ev.rule) this.capped(ev.rule, p.amount, this.terms.baseRateFor(p), basis, true);
     return ev;
   }
   lastSafeDay(win, p) {
@@ -611,11 +652,12 @@ class Engine {
 }
 
 // ---------------------------------------------------------------- thresholds
-function threshold(card_id, kind, label, period, used, limit, pending = 0, at_risk = 0, note = '') {
+function threshold(card_id, kind, label, period, used, limit, pending = 0, at_risk = 0, note = '', met = null) {
   const t = { card_id, kind, label, period, used, limit, pending, at_risk, note };
   t.remaining = limit - used;
   t.pct = limit <= 0 ? 0 : used / limit;
-  if (kind === 'cap' || kind === 'custom_max') t.status = used >= limit - EPS ? (kind === 'cap' ? 'full' : 'over') : (t.pct >= 0.8 ? 'warn' : 'ok');
+  if (met !== null) t.status = met ? 'met' : 'unmet';
+  else if (kind === 'cap' || kind === 'custom_max') t.status = used >= limit - EPS ? (kind === 'cap' ? 'full' : 'over') : (t.pct >= 0.8 ? 'warn' : 'ok');
   else t.status = used >= limit - EPS ? 'met' : 'unmet';
   t.daysLeft = today => period.daysLeft(today);
   return t;
@@ -639,11 +681,18 @@ function cardThresholds(eng, cardId, on = null) {
     if (rule.requires_selection && !led.selections.has(rule.requires_selection)) continue;
     if (rule.cap && !seen.has(rule.cap.group)) {
       seen.add(rule.cap.group);
-      const [period, used, limit] = led.capStatus(rule, today);
-      const [pending, risk] = pendingIn(eng, cardId, rule.group, period, rule.cap.period);
-      const unit = rule.cap.unit === 'reward' ? 'bonus cashback' : 'bonus spend';
-      const labels = terms.bonuses.filter(r => r.cap && r.cap.group === rule.cap.group).map(r => r.label);
-      const spendCap = rule.cap.unit === 'spend';
+      let labels = terms.bonuses.filter(r => r.cap && r.cap.group === rule.cap.group).map(r => r.label);
+      let eff = rule;
+      const tiers = terms.bonuses.filter(r => r.cap && r.cap.group === rule.cap.group && !(r.requires_selection && !led.selections.has(r.requires_selection)));
+      if (new Set(tiers.map(r => r.min_spend ? r.min_spend.amount : 0)).size > 1) {
+        // spend tiers share one cap group: show the tier in effect (or the first to reach)
+        eff = tiers.find(r => led.minMet(r, today)) || tiers[tiers.length - 1];
+        labels = [eff.label];
+      }
+      const [period, used, limit] = led.capStatus(eff, today);
+      const [pending, risk] = pendingIn(eng, cardId, eff.group, period, eff.cap.period);
+      const spendCap = eff.cap.unit === 'spend';
+      const unit = spendCap ? 'bonus spend' : 'bonus cashback';
       out.push(threshold(cardId, 'cap', `Cap (${unit}): ${labels.join(' / ')}`, period, used, limit, spendCap ? pending : 0, spendCap ? risk : 0));
     }
     for (const m of (rule.min_spend || terms.min_spend) ? led.minStatuses(rule, today) : []) {
@@ -659,6 +708,19 @@ function cardThresholds(eng, cardId, on = null) {
   const spent = led.spend.get(`${ck}|${cp.key}`) || 0, pend = led.pending.get(`${ck}|${cp.key}`) || 0;
   if (card.custom_min_spend) out.push(threshold(cardId, 'custom_min', 'Your minimum target', cp, spent, card.custom_min_spend, pend));
   if (card.custom_max_spend) out.push(threshold(cardId, 'custom_max', 'Your spending limit', cp, spent, card.custom_max_spend, pend));
+  const mf = terms.monthly_fee;
+  if (mf && (mf.waive_txns || mf.waive_spend)) {
+    const mp = led.period('calendar_month', today);
+    if (!monthlyFeeFree(card, mf, mp.start)) {
+      const [count, spend] = led.usage(mp);
+      const conds = [...(mf.waive_txns ? [`${mf.waive_txns} transactions`] : []), ...(mf.waive_spend ? [`${money(mf.waive_spend, 0)} spend`] : [])];
+      let note = mf.waive_txns ? `${count} of ${mf.waive_txns} transactions` : `${count} transactions`;
+      if (mf.waive_spend) note += ` and ${money(spend, 0)} of ${money(mf.waive_spend, 0)} spend`;
+      note += ` so far; either one waives the ${money(mf.amount)} fee for ${mp.label}.`;
+      const [used, limit] = mf.waive_spend ? [spend, mf.waive_spend] : [count, mf.waive_txns];
+      out.push(threshold(cardId, 'fee_waiver', 'Monthly fee waiver: ' + conds.join(' or '), mp, used, limit, 0, 0, note, monthlyFeeWaived(mf, count, spend)));
+    }
+  }
   if (card.welcome_min_spend && card._wd !== null && today <= card._wd) {
     const start = card._approved !== null ? card._approved : -1e9;
     const spend = led.results.filter(r => r.status !== 'excluded' && start <= r.txn._d && r.txn._d <= card._wd).reduce((s, r) => s + r.txn.amount, 0);
@@ -736,8 +798,12 @@ function annualFeeStatus(eng, events, card) {
     return { card, fee_date: d, amount, days_until: days, status, message, tip, history,
       waiver_rate: decided.length ? decided.filter(e => e.outcome === 'waived').length / decided.length : null };
   };
+  if (terms.card_type === 'debit' || amount === 0) {
+    let msg = terms.card_type === 'debit' ? 'Debit card: no annual fee and no bill to pay.' : 'No annual fee.';
+    if (terms.monthly_fee) msg += ` ${monthlyFeeText(terms.monthly_fee)}.`;
+    return res('no_fee', msg, d === null ? null : d - eng.today);
+  }
   if (d === null) return res('none', 'Add the next annual-fee date (card anniversary) to get reminders.', null);
-  if (amount === 0) return res('later', 'No annual fee.', d - eng.today);
   const resolved = history.find(e => e._fd === d && e.outcome !== 'pending');
   const days = d - eng.today;
   if (resolved) return res('resolved', `${titleCase(resolved.outcome.replace(/_/g, ' '))} on ${fmt(resolved._ro !== null ? resolved._ro : resolved._fd, '%d %b %Y')}.`, days);
@@ -746,10 +812,36 @@ function annualFeeStatus(eng, events, card) {
   if (days >= -45) return res('billed', `Annual fee should have billed on ${fmt(d, '%d %b %Y')}. Request the waiver now - banks usually only reverse it within ~30-60 days of billing.`, days);
   return res('billed', `Annual fee date ${fmt(d, '%d %b %Y')} passed ${-days} days ago - log the outcome.`, days);
 }
+function monthlyFeeText(mf) {
+  const conds = [...(mf.waive_txns ? [`${mf.waive_txns} transactions`] : []), ...(mf.waive_spend ? [`${money(mf.waive_spend, 0)} spend`] : [])];
+  let text = `Monthly fee ${money(mf.amount)}`;
+  if (conds.length) text += ', waived in any calendar month with ' + conds.join(' or ');
+  if (mf.free_months) text += ` (free for the first ${mf.free_months} months)`;
+  return text;
+}
+function monthsBetween(a, b) { const [ay, am] = parts(a), [by, bm] = parts(b); return (by - ay) * 12 + bm - am; }
+function monthlyFeeFree(card, mf, monthStart) { return !!(card._approved !== null && mf.free_months) && monthsBetween(card._approved, monthStart) < mf.free_months; }
+function monthlyFeeWaived(mf, count, spend) {
+  if (!(mf.waive_txns || mf.waive_spend)) return false;
+  return !!(mf.waive_txns && count >= mf.waive_txns) || !!(mf.waive_spend && spend >= mf.waive_spend - 1e-9);
+}
+function monthlyFeeHistory(led, mf, start, today) {
+  if (!led.results.length) return [0, 0];
+  const bound = Math.max(start, Math.min(...led.results.map(r => r.basis)));
+  const card = led.card;
+  let p = previousPeriod(led.period('calendar_month', today), card.statement_day, card._approved);
+  let checked = 0, charged = 0;
+  while (p.start >= bound) {
+    if (!monthlyFeeFree(card, mf, p.start)) { checked += 1; const [c, s] = led.usage(p); if (!monthlyFeeWaived(mf, c, s)) charged += 1; }
+    p = previousPeriod(p, card.statement_day, card._approved);
+  }
+  return [checked, charged];
+}
 function paymentDues(eng) {
   const alert = parseInt(eng.settings.payment_alert_days ?? 5, 10), out = [];
   for (const card of eng.activeCards()) {
     const terms = eng.termsFor(card);
+    if (terms.card_type === 'debit') continue; // paid straight from the bank account
     const days = card.payment_due_days || parseInt(bankProfile(terms.bank).payment_due_days ?? 25, 10);
     const current = periodFor('statement_month', eng.today, card.statement_day);
     const lastClose = current.start - 1;
@@ -794,14 +886,17 @@ function reviewCards(eng, feeEvents, months = 12) {
     const moved = inWindow.filter(t => t.card_id === card.id);
     const keep = eng.transactions.filter(t => t.card_id !== card.id);
     const alt = moved.length ? reassignValue(eng, freshLedgers(eng, others, keep), moved) : 0;
-    const fee = card.annual_fee_amount !== null ? card.annual_fee_amount : (terms.annual_fee || 0);
+    let fee = card.annual_fee_amount !== null ? card.annual_fee_amount : (terms.annual_fee || 0);
+    let checked = 0, charged = 0;
+    if (terms.monthly_fee) { [checked, charged] = monthlyFeeHistory(led, terms.monthly_fee, start, eng.today); fee += charged * terms.monthly_fee.amount; }
     const decided = feeEvents.filter(e => e.card_id === card.id && ['waived', 'paid', 'paid_for_bonus'].includes(e.outcome));
     const waiverRate = decided.length ? decided.filter(e => e.outcome === 'waived').length / decided.length : null;
     let held = null;
     if (card._approved !== null) { const [ty, tm] = parts(eng.today), [ay, am] = parts(card._approved); held = (ty - ay) * 12 + tm - am; }
     const rv = { card, terms, months_held: held, txn_count: mine.length, spend: mine.reduce((s, r) => s + r.txn.amount, 0),
       reward: mine.reduce((s, r) => s + r.reward, 0), value, annual_fee: Number(fee), incremental_value: value - alt,
-      waiver_rate: waiverRate, cap_full_windows: 0, overflow_spend: 0, min_missed_windows: 0, recommendation: 'REVIEW', reasons: [] };
+      waiver_rate: waiverRate, cap_full_windows: 0, overflow_spend: 0, min_missed_windows: 0,
+      fee_months_checked: checked, fee_months_charged: charged, recommendation: 'REVIEW', reasons: [] };
     rv.net_value = rv.incremental_value - rv.annual_fee;
     capAndMinHistory(eng, led, rv, start);
     recommend(rv);
@@ -845,6 +940,11 @@ function recommend(rv) {
   } else { rv.recommendation = 'DROP'; reasons.push('Your other cards would earn as much on this spend.'); }
   if (rv.cap_full_windows) reasons.push(`Bonus cap was maxed in ${rv.cap_full_windows} window(s) with about ${money(rv.overflow_spend, 0)} of spend beyond it - a second card for that category would help.`);
   if (rv.min_missed_windows) reasons.push(`Minimum spend missed in ${rv.min_missed_windows} window(s); consolidate spend on this card or move it elsewhere.`);
+  const mf = rv.terms.monthly_fee;
+  if (mf && rv.fee_months_checked) {
+    if (rv.fee_months_charged) reasons.push(`The ${money(mf.amount)} monthly fee would have applied in ${rv.fee_months_charged} of ${rv.fee_months_checked} tracked month(s) (${money(rv.fee_months_charged * mf.amount)}, counted in the fee above).`);
+    else reasons.push(`Monthly fee waived in all ${rv.fee_months_checked} tracked month(s).`);
+  }
   if (rv.terms.confidence === 'low') reasons.push('Card terms in the catalog are low-confidence: verify on the Card terms page.');
 }
 function bestSelection(terms, txns) {
@@ -909,6 +1009,8 @@ function collectAlerts(eng, feeEvents) {
     } else if (th.kind === 'cap' && ['warn', 'full'].includes(th.status)) {
       A(th.status === 'full' ? 'warning' : 'info', `${th.label.split(':')[0]}: ${label}`,
         th.status === 'full' ? 'Cap reached - switch cards for this category.' : `Only ${money(th.remaining, 0)} of bonus cap left (${th.period.label}).`, th.card_id, 'cap');
+    } else if (th.kind === 'fee_waiver' && th.status === 'unmet' && days <= 10) {
+      A(days <= 3 ? 'urgent' : 'warning', `Avoid the monthly fee: ${label}`, `${th.note} ${days} day(s) left.`, th.card_id, 'fee');
     } else if (th.kind === 'custom_max' && ['warn', 'over'].includes(th.status)) {
       A('warning', `Your limit on ${label}`, `${money(th.used, 0)} of ${money(th.limit, 0)} (${th.period.label}).`, th.card_id, 'custom');
     }
@@ -1090,7 +1192,7 @@ const API = { DATA, EPS, pyRound, money, num, dn, iso, fmt, parts, dim, clampDay
   periodFor, previousPeriod, mccDescription, normaliseMcc, loadCatalog, validateCard, bankProfile, categoryForMcc, categoryNames,
   isBusinessDay, addBusinessDays, businessDaysBetween, channelGroup, PostingEstimator, CHANNELS, DEFAULT_SETTINGS, CardLedger,
   Engine, rewardValue, cardThresholds, allThresholds, lastWindowSummary, monthBudget, monthlyHistory, annualFeeStatus, normFee,
-  paymentDues, reviewCards, suggestAdditions, collectAlerts, staleness, normaliseMerchant, mccLookup, searchMcc, buildCalendar };
+  paymentDues, monthlyFeeText, reviewCards, suggestAdditions, collectAlerts, staleness, normaliseMerchant, mccLookup, searchMcc, buildCalendar };
 g.CardEngine = API;
 if (typeof module !== 'undefined') module.exports = API;
 })(typeof window !== 'undefined' ? window : globalThis);

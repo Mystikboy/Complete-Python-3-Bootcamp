@@ -8,6 +8,7 @@ from pathlib import Path
 import streamlit as st
 import yaml
 
+from tracker.fees import monthly_fee_text
 from tracker.reference import bank_profile, catalog_raw, validate_card_yaml
 from tracker.tnc_monitor import check_sources, snapshot_record, staleness, url_key
 
@@ -41,6 +42,10 @@ def page() -> None:
     b.metric("Base rate", t.rate_label(t.base_rate))
     c.metric("Earn block", f"S${t.base_block:g}" if t.reward_type != "cashback" else "exact")
     d.metric("Windows follow", "posting date" if t.window_basis == "posting_date" else "transaction date")
+    if t.card_type == "debit":
+        st.caption("Debit card: paid straight from your bank account, so there is no payment due date.")
+    if t.monthly_fee:
+        st.caption(monthly_fee_text(t.monthly_fee) + ".")
     if t.notes:
         st.info(t.notes)
 

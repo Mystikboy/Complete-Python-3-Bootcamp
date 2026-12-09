@@ -250,7 +250,8 @@ function makeSample() {
 
 // ------------------------------------------------------------ shared UI bits
 const BANK = { citi: ['#2f6fd6', '#0d2f6b'], dbs: ['#d8323f', '#6e0f1c'], uob: ['#3a4fa8', '#121c48'], hsbc: ['#6b7077', '#26292d'],
-  ocbc: ['#e3573f', '#7c1d10'], maybank: ['#b98b12', '#5e4304'], default: ['#9a86b4', '#43355a'] };
+  ocbc: ['#e3573f', '#7c1d10'], maybank: ['#b98b12', '#5e4304'], dcs: ['#2a9d8f', '#0e3d38'], mari: ['#e07a3f', '#6b2c0c'],
+  default: ['#9a86b4', '#43355a'] };
 function tone(card) { const t = eng.termsFor(card), [a, b] = BANK[t.bank] || BANK.default; return `--a:${a};--b:${b}`; }
 function rewardText(terms, r) {
   if (terms.reward_type === 'cashback') return M(r);
@@ -260,6 +261,7 @@ const STATUS_TXT = { bonus: 'Bonus rate', base: 'Base rate', bonus_min_unmet: 'M
 const STATUS_CLS = { bonus: 'st-ok', base: 'st-info', bonus_min_unmet: 'st-warn', excluded: 'st-bad' };
 function thStatus(th) {
   if (th.kind === 'cap') return th.status === 'full' ? ['Cap reached', 'bad'] : [`${M(Math.max(th.remaining, 0), 0)} left`, th.status === 'warn' ? 'warn' : 'ok'];
+  if (th.kind === 'fee_waiver') return th.status === 'met' ? ['Fee waived', 'ok'] : [`${M(Math.max(th.remaining, 0), 0)} to go`, 'warn'];
   if (th.kind === 'custom_max') return th.status === 'over' ? ['Over your limit', 'bad'] : [`${M(Math.max(th.remaining, 0), 0)} left`, th.status === 'warn' ? 'warn' : 'ok'];
   return th.status === 'met' ? ['Met', 'ok'] : [`${M(th.remaining, 0)} to go`, 'warn'];
 }
@@ -708,6 +710,8 @@ function rulesHtml(terms, card) {
     out.push(`<li><b>${esc(r.label)}</b>: ${esc(terms.rateLabel(r.rate))}${cap}${min}${r.requires_selection ? ' · chosen category' : ''}</li>`);
   }
   if (terms.min_spend) out.push(`<li>Card minimum: ${esc(M(terms.min_spend.amount, 0))} a ${esc(E.PERIOD_LABELS[terms.min_spend.period].toLowerCase())}</li>`);
+  if (terms.monthly_fee) out.push(`<li>${esc(E.monthlyFeeText(terms.monthly_fee))}</li>`);
+  if (terms.card_type === 'debit') out.push('<li>Debit card: paid straight from your bank account, so no payment due date.</li>');
   out.push(`<li class="muted">Windows follow the ${terms.window_basis === 'posting_date' ? 'posting date' : 'transaction date'}${terms.window_grace_days ? ` (+${terms.window_grace_days} days grace)` : ''} · FX fee ${esc(String(terms.fcy_fee_pct))}% · ${terms.exclusions.size} excluded MCC ranges</li>`);
   return `<ul class="small" style="padding-left:18px;margin:8px 0">${out.join('')}</ul>`;
 }
@@ -836,15 +840,15 @@ PAGES.fees = {
   tab: 'more',
   view: () => '<div id="fe"></div>',
   update(v) {
-    const order = { billed: 0, upcoming: 1, later: 2, none: 3, resolved: 4 };
+    const order = { billed: 0, upcoming: 1, later: 2, none: 3, resolved: 4, no_fee: 5 };
     const sts = eng.activeCards().map(c => E.annualFeeStatus(eng, feeList(), c)).sort((a, b) => order[a.status] - order[b.status] || (a.days_until ?? 9e9) - (b.days_until ?? 9e9));
-    const cls = { billed: 'st-bad', upcoming: 'st-warn', later: 'st-info', none: 'st-info', resolved: 'st-ok' };
-    const word = { billed: 'Act now', upcoming: 'Coming up', later: 'Later', none: 'No date', resolved: 'Done' };
+    const cls = { billed: 'st-bad', upcoming: 'st-warn', later: 'st-info', none: 'st-info', resolved: 'st-ok', no_fee: 'st-ok' };
+    const word = { billed: 'Act now', upcoming: 'Coming up', later: 'Later', none: 'No date', resolved: 'Done', no_fee: 'No fee' };
     const dues = E.paymentDues(eng);
     v.querySelector('#fe').innerHTML = `<h1 style="margin-top:20px">Fees and payments</h1>
       <p class="muted small">Banks usually waive the annual fee if you ask: by phone, chat or the app's assistant, ideally within a few weeks of it billing.</p>
       <h2>Annual fees</h2>
-      ${sts.map(s => `<article class="panel" style="margin-top:10px"><div class="res-h"><span class="sw" style="${tone(s.card)}"></span><div><b>${esc(eng.cardLabel(s.card.id))}</b><small>${s.amount ? esc(M(s.amount)) : 'Fee amount not known'}${s.waiver_rate !== null ? ` · waived ${Math.round(s.waiver_rate * 100)}% of the time` : ''}</small></div><span class="pill ${cls[s.status]}">${word[s.status]}</span></div>
+      ${sts.map(s => `<article class="panel" style="margin-top:10px"><div class="res-h"><span class="sw" style="${tone(s.card)}"></span><div><b>${esc(eng.cardLabel(s.card.id))}</b><small>${s.amount ? esc(M(s.amount)) : s.amount === 0 ? 'No annual fee' : 'Fee amount not known'}${s.waiver_rate !== null ? ` · waived ${Math.round(s.waiver_rate * 100)}% of the time` : ''}</small></div><span class="pill ${cls[s.status]}">${word[s.status]}</span></div>
         <p class="small" style="margin-top:10px">${esc(s.message)}</p>${['upcoming', 'billed'].includes(s.status) ? `<p class="tiny muted">${esc(s.tip)}</p>` : ''}
         ${s.fee_date !== null && s.amount !== 0 && s.status !== 'resolved' ? `<div class="row" style="margin-top:8px"><button class="sm" data-fee="${esc(s.card.id)}">Log the outcome</button></div>` : ''}
         ${s.status === 'none' ? `<div class="row" style="margin-top:8px"><button class="sm" data-act="edit-card" data-id="${esc(s.card.id)}">Add the date</button></div>` : ''}

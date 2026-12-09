@@ -12,6 +12,7 @@ from dataclasses import dataclass, field
 from datetime import date, timedelta
 
 from .engine import Engine
+from .fees import monthly_fee_history
 from .ledger import CardLedger, Purchase, reward_value
 from .models import FeeEvent, Transaction, WalletCard
 from .periods import previous_period
@@ -33,6 +34,8 @@ class CardReview:
     cap_full_windows: int = 0
     overflow_spend: float = 0.0
     min_missed_windows: int = 0
+    fee_months_checked: int = 0
+    fee_months_charged: int = 0
     recommendation: str = "REVIEW"
     reasons: list[str] = field(default_factory=list)
 
@@ -102,6 +105,10 @@ def review_cards(engine: Engine, fee_events: list[FeeEvent], months: int = 12) -
         keep = [t for t in engine.transactions if t.card_id != card.id]
         alt_value = _reassign_value(engine, _fresh_ledgers(engine, others, keep), moved) if moved else 0.0
         fee = card.annual_fee_amount if card.annual_fee_amount is not None else (terms.annual_fee or 0.0)
+        checked = charged = 0
+        if terms.monthly_fee:
+            checked, charged = monthly_fee_history(led, terms.monthly_fee, start, engine.today)
+            fee += charged * terms.monthly_fee.amount
         decided = [e for e in fee_events if e.card_id == card.id and e.outcome in ("waived", "paid", "paid_for_bonus")]
         waiver_rate = (sum(e.outcome == "waived" for e in decided) / len(decided)) if decided else None
         held = None
@@ -112,6 +119,7 @@ def review_cards(engine: Engine, fee_events: list[FeeEvent], months: int = 12) -
             card=card, terms=terms, months_held=held, txn_count=len(mine),
             spend=sum(r.txn.amount for r in mine), reward=sum(r.reward for r in mine), value=value,
             annual_fee=float(fee), incremental_value=value - alt_value, waiver_rate=waiver_rate,
+            fee_months_checked=checked, fee_months_charged=charged,
         )
         _cap_and_min_history(engine, led, rv, start)
         _recommend(rv, engine)
@@ -177,6 +185,15 @@ def _recommend(rv: CardReview, engine: Engine) -> None:
     if rv.min_missed_windows:
         reasons.append(f"Minimum spend missed in {rv.min_missed_windows} window(s); "
                        "consolidate spend on this card or move it elsewhere.")
+    mf = rv.terms.monthly_fee
+    if mf and rv.fee_months_checked:
+        if rv.fee_months_charged:
+            reasons.append(
+                f"The S${mf.amount:,.2f} monthly fee would have applied in {rv.fee_months_charged} of "
+                f"{rv.fee_months_checked} tracked month(s) (S${rv.fee_months_charged * mf.amount:,.2f}, "
+                "counted in the fee above).")
+        else:
+            reasons.append(f"Monthly fee waived in all {rv.fee_months_checked} tracked month(s).")
     if rv.terms.confidence == "low":
         reasons.append("Card terms in the catalog are low-confidence: verify on the Card terms page.")
 

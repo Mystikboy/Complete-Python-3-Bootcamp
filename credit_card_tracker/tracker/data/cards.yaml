@@ -13,7 +13,9 @@
 #   window_basis     posting_date | transaction_date: which date decides the spend window
 #   window_grace_days  transaction_date cards that still need the txn to post within N days
 #                      of the next period (e.g. Maybank: posted by the 10th)
-#   bonuses          evaluated top to bottom; the first rule that matches wins
+#   bonuses          evaluated top to bottom; the first rule that matches wins - unless
+#                    its minimum spend isn't met, then the next matching rule is tried
+#                    (this is how spend tiers are written: top tier first)
 #     rate           total earn rate for matching spend (replaces base)
 #     match.any      list of clauses; a clause matches when ALL of its conditions hold:
 #                      mccs / exclude_mccs   codes or ranges ("3000-3350")
@@ -25,6 +27,9 @@
 #                    rules sharing a group share one cap
 #     min_spend      {amount, period, scope: rule|group|card}; bonus only if met
 #   min_spend        card-level minimum (e.g. cashback cards); scope card
+#   card_type        credit (default) | debit: debit cards have no payment due date
+#   monthly_fee      {amount, waive_txns, waive_spend, free_months}: a fee charged each
+#                    calendar month unless the card has waive_txns purchases OR waive_spend
 #   periods          calendar_month | statement_month | calendar_quarter | card_year | calendar_year
 #   confidence       high | medium | low: how sure we are that this entry matches current T&Cs
 
@@ -327,14 +332,18 @@ cards:
       - {id: travel, label: 4 mpd Travel, rate: 4.0, requires_selection: travel, match: {any: [{mccs: ["@travel"]}]}, cap: {amount: 750, period: calendar_month, unit: spend, group: sol_travel}}
     exclusions: ["@sg_common"]
     notes: >-
-      Two bonus categories, S$750 cap each per calendar month (S$1,500 total)
-      per MileLion / MainlyMiles Aug-Oct 2026. One MileLion post still quotes a
-      shared S$2,000 cap - confirm on the T&Cs. Annual fee is approximate.
+      Pick two bonus categories (changeable quarterly) and tick them on your
+      wallet card. 4 mpd up to S$750 per category per calendar month (S$1,500
+      in total; caps are not pooled, so picking only one category gives just
+      S$750). Spend beyond a cap earns 0.4 mpd. This split has applied since 1
+      Aug 2025; the shared S$2,000 cap quoted in older posts belongs to the
+      Solitaire Metal card. Annual fee is approximate.
     sources:
       - https://www.uob.com.sg/personal/cards/rewards/ladys-solitaire-card.page
+      - https://milelion.com/2026/08/18/review-uob-ladys-card-ladys-solitaire/
       - https://mainlymiles.com/2026/10/26/uob-ladys-cards-review-2026/
-    last_verified: 2026-12-07
-    confidence: low
+    last_verified: 2026-12-09
+    confidence: medium
 
   hsbc_revolution:
     name: HSBC Revolution Card
@@ -565,6 +574,260 @@ cards:
       - https://blog.moneysmart.sg/credit-cards/citibank-cash-back-card-review
     last_verified: 2026-12-07
     confidence: low
+
+  # ---- added 9 Dec 2026 for the household's wallet ---------------------------
+  maybank_fnf:
+    name: Maybank Family & Friends Card
+    issuer: Maybank Singapore
+    bank: maybank
+    network: Mastercard
+    reward_type: cashback
+    annual_fee: 196.20
+    first_year_free: true
+    fcy_fee_pct: 3.25
+    window_basis: posting_date
+    base: {rate: 0.0022, block: 1}
+    selectable_categories: [automotive, beauty_wellness, commute, dining, entertainment, groceries, kids_pets, online_shopping, telco_streaming]
+    max_selections: 5
+    # Two spend tiers per calendar month (from 1 Jan 2026): S$800+ earns 6%,
+    # S$1,600+ earns 8% (groceries stay at 6%). Each category is listed top
+    # tier first; the first tier whose minimum is met applies.
+    bonuses:
+      - {id: automotive_t2, label: "Automotive (petrol, car servicing) (S$1,600 tier)", rate: 0.08, requires_selection: automotive, match: {any: [{mccs: ["5541", "5542", "5532", "5533", "5552", "5599", "7531", "7535", "7538"]}]}, min_spend: {amount: 1600, period: calendar_month, scope: card}, cap: {amount: 30, period: calendar_month, unit: reward, group: fnf_automotive}}
+      - {id: automotive_t1, label: "Automotive (petrol, car servicing) (S$800 tier)", rate: 0.06, requires_selection: automotive, match: {any: [{mccs: ["5541", "5542", "5532", "5533", "5552", "5599", "7531", "7535", "7538"]}]}, min_spend: {amount: 800, period: calendar_month, scope: card}, cap: {amount: 20, period: calendar_month, unit: reward, group: fnf_automotive}}
+      - {id: beauty_wellness_t2, label: "Beauty & wellness (S$1,600 tier)", rate: 0.08, requires_selection: beauty_wellness, match: {any: [{mccs: ["5912", "5977", "7230", "7297", "7298"]}]}, min_spend: {amount: 1600, period: calendar_month, scope: card}, cap: {amount: 30, period: calendar_month, unit: reward, group: fnf_beauty_wellness}}
+      - {id: beauty_wellness_t1, label: "Beauty & wellness (S$800 tier)", rate: 0.06, requires_selection: beauty_wellness, match: {any: [{mccs: ["5912", "5977", "7230", "7297", "7298"]}]}, min_spend: {amount: 800, period: calendar_month, scope: card}, cap: {amount: 20, period: calendar_month, unit: reward, group: fnf_beauty_wellness}}
+      - {id: commute_t2, label: "Commute (public transport, taxis, ride-hailing) (S$1,600 tier)", rate: 0.08, requires_selection: commute, match: {any: [{mccs: ["4111", "4112", "4121", "4131", "4789"]}]}, min_spend: {amount: 1600, period: calendar_month, scope: card}, cap: {amount: 30, period: calendar_month, unit: reward, group: fnf_commute}}
+      - {id: commute_t1, label: "Commute (public transport, taxis, ride-hailing) (S$800 tier)", rate: 0.06, requires_selection: commute, match: {any: [{mccs: ["4111", "4112", "4121", "4131", "4789"]}]}, min_spend: {amount: 800, period: calendar_month, scope: card}, cap: {amount: 20, period: calendar_month, unit: reward, group: fnf_commute}}
+      - {id: dining_t2, label: "Dining & food delivery (S$1,600 tier)", rate: 0.08, requires_selection: dining, match: {any: [{mccs: ["5811", "5812", "5814"]}]}, min_spend: {amount: 1600, period: calendar_month, scope: card}, cap: {amount: 30, period: calendar_month, unit: reward, group: fnf_dining}}
+      - {id: dining_t1, label: "Dining & food delivery (S$800 tier)", rate: 0.06, requires_selection: dining, match: {any: [{mccs: ["5811", "5812", "5814"]}]}, min_spend: {amount: 800, period: calendar_month, scope: card}, cap: {amount: 20, period: calendar_month, unit: reward, group: fnf_dining}}
+      - {id: entertainment_t2, label: "Entertainment (S$1,600 tier)", rate: 0.08, requires_selection: entertainment, match: {any: [{mccs: ["5813", "7832", "7922", "7991", "7996", "7998", "7999"]}]}, min_spend: {amount: 1600, period: calendar_month, scope: card}, cap: {amount: 30, period: calendar_month, unit: reward, group: fnf_entertainment}}
+      - {id: entertainment_t1, label: "Entertainment (S$800 tier)", rate: 0.06, requires_selection: entertainment, match: {any: [{mccs: ["5813", "7832", "7922", "7991", "7996", "7998", "7999"]}]}, min_spend: {amount: 800, period: calendar_month, scope: card}, cap: {amount: 20, period: calendar_month, unit: reward, group: fnf_entertainment}}
+      - {id: groceries_t2, label: "Groceries (S$1,600 tier)", rate: 0.06, requires_selection: groceries, match: {any: [{mccs: ["5411"]}]}, min_spend: {amount: 1600, period: calendar_month, scope: card}, cap: {amount: 30, period: calendar_month, unit: reward, group: fnf_groceries}}
+      - {id: groceries_t1, label: "Groceries (S$800 tier)", rate: 0.06, requires_selection: groceries, match: {any: [{mccs: ["5411"]}]}, min_spend: {amount: 800, period: calendar_month, scope: card}, cap: {amount: 20, period: calendar_month, unit: reward, group: fnf_groceries}}
+      - {id: kids_pets_t2, label: "Kids & pets (S$1,600 tier)", rate: 0.08, requires_selection: kids_pets, match: {any: [{mccs: ["0742", "5641", "5945", "5995"]}]}, min_spend: {amount: 1600, period: calendar_month, scope: card}, cap: {amount: 30, period: calendar_month, unit: reward, group: fnf_kids_pets}}
+      - {id: kids_pets_t1, label: "Kids & pets (S$800 tier)", rate: 0.06, requires_selection: kids_pets, match: {any: [{mccs: ["0742", "5641", "5945", "5995"]}]}, min_spend: {amount: 800, period: calendar_month, scope: card}, cap: {amount: 20, period: calendar_month, unit: reward, group: fnf_kids_pets}}
+      - {id: online_shopping_t2, label: "Online shopping (S$1,600 tier)", rate: 0.08, requires_selection: online_shopping, match: {any: [{mccs: ["5262", "5309", "5310", "5311", "5331", "5399", "5611-5699", "5732", "5942", "5964", "5999"], channels: [online, online_mobile_wallet]}]}, min_spend: {amount: 1600, period: calendar_month, scope: card}, cap: {amount: 30, period: calendar_month, unit: reward, group: fnf_online_shopping}}
+      - {id: online_shopping_t1, label: "Online shopping (S$800 tier)", rate: 0.06, requires_selection: online_shopping, match: {any: [{mccs: ["5262", "5309", "5310", "5311", "5331", "5399", "5611-5699", "5732", "5942", "5964", "5999"], channels: [online, online_mobile_wallet]}]}, min_spend: {amount: 800, period: calendar_month, scope: card}, cap: {amount: 20, period: calendar_month, unit: reward, group: fnf_online_shopping}}
+      - {id: telco_streaming_t2, label: "Telco & streaming (S$1,600 tier)", rate: 0.08, requires_selection: telco_streaming, match: {any: [{mccs: ["4812", "4814", "4816", "4899", "5815", "5817", "5818"]}]}, min_spend: {amount: 1600, period: calendar_month, scope: card}, cap: {amount: 30, period: calendar_month, unit: reward, group: fnf_telco_streaming}}
+      - {id: telco_streaming_t1, label: "Telco & streaming (S$800 tier)", rate: 0.06, requires_selection: telco_streaming, match: {any: [{mccs: ["4812", "4814", "4816", "4899", "5815", "5817", "5818"]}]}, min_spend: {amount: 800, period: calendar_month, scope: card}, cap: {amount: 20, period: calendar_month, unit: reward, group: fnf_telco_streaming}}
+    exclusions: ["@sg_common"]
+    notes: >-
+      Pick 5 categories in the Maybank TREATS SG app (changeable every 3 months)
+      and tick the same ones on your wallet card. From 1 Jan 2026: total card
+      spend of S$800-1,599 in a calendar month earns 6% on chosen categories
+      (cap S$20 cashback per category, S$120 in all); S$1,600+ earns 8% (cap
+      S$30 per category, S$180 in all). Groceries earn 6% at both tiers. Below
+      S$800 everything earns 0.22%. Defaults if you never choose: Automotive,
+      Dining & Food Delivery, Kids & Pets, Online Shopping, Telco & Streaming.
+      Not modelled: the tenth category and the MYR/IDR foreign-currency
+      category (the tracker can't see which currency you paid in). MCC lists
+      for Dining, Kids & Pets, Online Shopping, Entertainment, Beauty and Telco
+      are best guesses; Commute, Automotive and Groceries come from Maybank.
+      Maybank may count spend by transaction date rather than posting date -
+      check the T&Cs. Annual fee and its waiver terms are approximate.
+    sources:
+      - https://www.maybank2u.com.sg/en/personal/cards/credit/maybank-family-and-friends-mastercard.page
+      - https://www.maybank2u.com.sg/iwov-resources/sg/pdf/cards/fnf-tnc-effective-1jan-2026.pdf
+      - https://www.maybank2u.com.sg/iwov-resources/sg/pdf/cards/fnf-faqs.pdf
+      - https://suitesmile.com/blog/2025/11/28/maybank-family-friends-card-nerf-s1600-min-spend/
+      - https://sethisfy.com/nerfed-maybank-family-friends-doubles-min-spend-for-8-cashback-from-1st-january-2026/
+    last_verified: 2026-12-09
+    confidence: medium
+
+  maybank_xl_cashback:
+    name: Maybank XL Cashback Card
+    issuer: Maybank Singapore
+    bank: maybank
+    network: Mastercard
+    reward_type: cashback
+    annual_fee: 87.20
+    first_year_free: true
+    fcy_fee_pct: 3.25
+    window_basis: transaction_date
+    window_grace_days: 10
+    base: {rate: 0.002, block: 1}
+    bonuses:
+      - id: xl_categories
+        label: 5% Dine, Shop, Travel, Play & foreign-currency spend
+        rate: 0.05
+        match:
+          any:
+            - mccs: ["5462", "5811", "5812", "5814"]                         # Dine
+            - mccs: ["@apparel", "5309", "5310", "5399", "5732", "5942", "5945", "5999"]  # Shop
+            - mccs: ["3000-3299", "4511", "4722", "7011"]                     # Travel
+            - mccs: ["4899", "5813", "5815", "7832", "7993", "7994"]          # Play
+            - foreign_currency: true
+        min_spend: {amount: 500, period: calendar_month, scope: card}
+        cap: {amount: 80, period: calendar_month, unit: reward, group: xl_cashback}
+    exclusions: ["@sg_common"]
+    notes: >-
+      For applicants aged 21-39. 5% on Dine, Shop, Travel, Play and all
+      foreign-currency spend once the card has S$500 of eligible spend in the
+      calendar month; cashback capped at S$80 a month (reached at S$1,600 of
+      bonus spend). Everything else earns 0.2%. Hotels with their own brand
+      MCCs (3500-3999) are not in Travel. The Shop MCC list is a best guess
+      (copied from the XL Rewards card). Posting rule assumed to match XL
+      Rewards (transaction month, posted by about the 10th) - confirm on the
+      T&Cs. Annual fee S$87.20, waived for the first two years and then
+      automatically with S$6,000 of spend a year.
+    sources:
+      - https://www.maybank2u.com.sg/en/personal/cards/credit-cards/xl-cashback-card.page
+      - https://suitesmile.com/blog/2026/11/23/maybank-xl-cashback-card-review/
+      - https://www.moneysmart.sg/credit-cards/maybank-xl-cashback-card
+      - https://sethisfy.com/compared-maybank-family-friends-vs-maybank-xl-cashback/
+    last_verified: 2026-12-09
+    confidence: medium
+
+  dbs_live_fresh:
+    name: DBS Live Fresh Card
+    issuer: DBS Bank
+    bank: dbs
+    network: Visa
+    reward_type: cashback
+    annual_fee: 196.20
+    first_year_free: true
+    fcy_fee_pct: 3.25
+    window_basis: posting_date
+    base: {rate: 0.003, block: 1}
+    bonuses:
+      - id: shopping
+        label: 6% shopping (in-store & online retail)
+        rate: 0.06
+        match:
+          any:
+            - mccs: ["@apparel", "5200", "5262", "5309", "5310", "5331", "5399", "5712", "5719", "5722",
+                     "5732-5735", "5941-5949", "5964", "5977", "5999"]
+        min_spend: {amount: 800, period: calendar_month, scope: card}
+        cap: {amount: 877, period: calendar_month, unit: spend, group: lf_shopping}
+      - id: transport
+        label: 6% transport (public transport, taxis, ride-hailing)
+        rate: 0.06
+        match:
+          any:
+            - mccs: ["4111", "4112", "4121", "4131", "4789"]
+        min_spend: {amount: 800, period: calendar_month, scope: card}
+        cap: {amount: 350, period: calendar_month, unit: spend, group: lf_transport}
+    exclusions: ["@sg_common"]
+    notes: >-
+      6% (0.3% base + 5.7% bonus) on Shopping and Transport once the card has
+      S$800 of spend in the calendar month. The 5.7% bonus is capped at S$50
+      (shopping) and S$20 (transport) a month, i.e. about S$877 and S$350 of
+      spend - modelled here as spend caps. Dining, groceries, food delivery,
+      petrol, parking and ERP earn only 0.3%. DBS says insurance, utilities
+      and education count toward the S$800 but earn nothing; this tracker
+      doesn't count excluded MCCs toward the minimum, so it may understate
+      your progress. The shopping MCC list is a best guess. Reportedly closed
+      to new applicants from 7 Sep 2026; existing cards keep earning.
+    sources:
+      - https://www.dbs.com.sg/personal/cards/credit-cards/live-fresh-dbs-visa-paywave-platinum-card
+      - https://www.dbs.com.sg/iwov-resources/media/pdf/cards/live-fresh-cashback-tnc.pdf
+      - https://sum.sg/blog/dbs-live-fresh-card-review
+      - https://themoneybees.co/blog/dbs-live-fresh-card
+    last_verified: 2026-12-09
+    confidence: medium
+
+  dbs_travellah:
+    name: DBS TravelLah! Debit Card
+    issuer: DBS Bank
+    bank: dbs
+    network: Visa
+    card_type: debit
+    reward_type: cashback
+    annual_fee: 0
+    first_year_free: false
+    fcy_fee_pct: 0
+    window_basis: posting_date
+    base: {rate: 0, block: 1}
+    bonuses: []
+    exclusions: []
+    notes: >-
+      Debit card (launched Sep 2026) for overseas spending: no foreign-currency
+      fee, no dynamic currency conversion fee and free overseas ATM
+      withdrawals (the ATM owner may still charge). Converts at Visa's rate
+      with no mark-up. No cashback or miles, so use it abroad when no credit
+      card earns more than its 3.25% FX fee costs, or for cash. Spending comes
+      straight out of the linked SGD account, so there's no bill to pay.
+    sources:
+      - https://www.dbs.com.sg/personal/cards/debit-cards/travellah
+      - https://milelion.com/2026/09/07/dbs-travellah-debit-card-no-fcy-fees-and-free-overseas-atm-withdrawals/
+    last_verified: 2026-12-09
+    confidence: high
+
+  dcs_ultimate:
+    name: DCS Ultimate Platinum Mastercard
+    issuer: DCS Card Centre
+    bank: dcs
+    network: Mastercard
+    reward_type: cashback
+    annual_fee: 0
+    first_year_free: false
+    monthly_fee: {amount: 10.90, waive_txns: 8, waive_spend: 800, free_months: 12}
+    fcy_fee_pct: 3.25
+    window_basis: posting_date
+    base: {rate: 0, block: 1}
+    bonuses:
+      - id: all_spend
+        label: 2% on all eligible spend
+        rate: 0.02
+        match:
+          any:
+            - exclude_merchants: ["axs"]
+        cap: {amount: 200, period: calendar_month, unit: reward, group: dcs_all}
+    exclusions: ["@sg_common"]
+    notes: >-
+      2% cashback on everything eligible, capped at S$200 a calendar month
+      (S$10,000 of spend); nothing earned beyond the cap. AXS payments and
+      some merchant descriptors (since Jun 2025) are excluded - check the T&C
+      list. From 1 Aug 2026 the annual fee was replaced by a monthly fee of
+      S$10.90 (supplementary S$5.45), waived in any calendar month with 8
+      transactions or S$800 spend on the card, and for the first 12 months
+      for new cardholders. Set the card's approval date so the tracker knows
+      when the free months end; it warns you near month-end if the fee is
+      about to apply. FX fee assumed 3.25%.
+    sources:
+      - https://dcscc.com/legal/ultimate-card-tnc
+      - https://suitesmile.com/blog/2026/05/28/dcs-ultimate-platinum-mastercard-replacing-annual-fee-with-monthly-fee/
+      - https://lobangsis.com/dcs-cards-are-moving-to-monthly-fees-whats-changing-and-how-to-avoid-them/
+    last_verified: 2026-12-09
+    confidence: medium
+
+  mari_credit_card:
+    name: Mari Credit Card (MariBank)
+    issuer: MariBank Singapore
+    bank: mari
+    network: Mastercard
+    reward_type: cashback
+    annual_fee: 0
+    first_year_free: false
+    fcy_fee_pct: 0
+    window_basis: posting_date
+    base: {rate: 0.015, block: 1}
+    fcy_base_rate: 0
+    bonuses:
+      - id: fcy
+        label: 1.5% foreign-currency spend
+        rate: 0.015
+        match:
+          any:
+            - foreign_currency: true
+        cap: {amount: 1500, period: calendar_month, unit: spend, group: mari_fcy}
+    exclusions: ["@sg_common"]
+    notes: >-
+      No annual fee and, since 1 Jan 2026, no foreign-currency fee. 1.5%
+      cashback on local SGD spend with no cap or minimum; 1.5% on
+      foreign-currency spend for the first S$1,500 a month (promotion - sources
+      give end dates of 31 Dec 2026 and 31 Dec 2027), nothing on FCY spend
+      beyond that. A 1% fee still applies to SGD charges processed overseas
+      (e.g. some online shops, dynamic currency conversion). Cashback is
+      credited instantly and offsets your bill.
+    sources:
+      - https://www.maribank.sg/product/mari-credit-card
+      - https://suitesmile.com/blog/2025/12/23/mari-credit-card-changes-no-fx-fees-1-5-cashback/
+      - https://suitesmile.com/blog/2026/11/22/mari-credit-card-review/
+      - https://thekopinotes.com/articles/digital-banks/maribank-credit-card-singapore/
+    last_verified: 2026-12-09
+    confidence: medium
 
   generic:
     name: Other card (base rate only - edit on Card terms page)

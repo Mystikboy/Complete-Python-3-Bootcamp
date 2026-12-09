@@ -247,7 +247,25 @@ Each card in the catalog states its period and basis:
   next statement date), `calendar_quarter`, `card_year` (from the approval date)
   or `calendar_year`.
 - **Basis:** `posting_date` (most banks) or `transaction_date`. In this catalog,
-  DBS Woman's World and Maybank XL use transaction date.
+  DBS Woman's World and the Maybank XL cards use transaction date.
+
+### Spend tiers, monthly fees and debit cards
+
+- **Spend tiers.** Some cards pay more once the whole card reaches a bigger
+  monthly spend. For example, Maybank Family & Friends pays 6% at S$800 and 8%
+  at S$1,600. The catalog lists the top tier first. If a tier's minimum isn't
+  met, the next tier is tried. The tier is decided by the card's total for the
+  month, so a purchase early in the month is upgraded when later spending
+  reaches the next tier. **Which card** tells you how much more spend would
+  lift a purchase to the next tier.
+- **Monthly fees.** DCS Ultimate charges S$10.90 in any calendar month without
+  8 transactions or S$800 spend. **Cards & limits** shows how far you are this
+  month, and an alert appears in the last 10 days if the fee is about to apply.
+  **Card review** counts the months the fee would have applied and adds them to
+  the card's fee. The first 12 months are free from the card's approval date.
+- **Debit cards** (DBS TravelLah!) have no annual fee and no payment due date.
+  They still appear in **Which card**, which is useful abroad: no FX fee can beat
+  a card that earns less than its 3.25% fee.
 
 The basis matters at month end. Under posting-date rules, a purchase on the 30th
 that posts on the 2nd counts toward next month's cap.
@@ -301,15 +319,17 @@ an MCC manually from the full list of 921 ISO 18245 codes.
 
 ## Keeping card terms current
 
-The built-in catalog (`tracker/data/cards.yaml`) holds 14 Singapore cards plus a
+The built-in catalog (`tracker/data/cards.yaml`) holds 20 Singapore cards plus a
 "generic" card. Each card lists its sources, a `last_verified` date and a
 `confidence` level:
 
-- **High:** DBS Woman's World, Citi Cash Back+
-- **Medium:** Citi Rewards, Citi PremierMiles, UOB Preferred Visa, UOB Visa
-  Signature, UOB Lady's, UOB PRVI Miles, HSBC Revolution
-- **Low (please check against the official T&Cs):** UOB Lady's Solitaire,
-  Maybank XL Rewards, OCBC Rewards, DBS Altitude, Citi Cash Back
+- **High:** DBS Woman's World, Citi Cash Back+, DBS TravelLah! (debit)
+- **Medium:** Citi Rewards, Citi PremierMiles, UOB Preferred Visa (the old
+  Preferred Platinum), UOB Visa Signature, UOB Lady's, UOB Lady's Solitaire,
+  UOB PRVI Miles, HSBC Revolution, Maybank Family & Friends, Maybank XL
+  Cashback, DBS Live Fresh, DCS Ultimate Platinum Mastercard, Mari Credit Card
+- **Low (please check against the official T&Cs):** Maybank XL Rewards, OCBC
+  Rewards, DBS Altitude, Citi Cash Back
 
 There are three ways the terms stay current:
 

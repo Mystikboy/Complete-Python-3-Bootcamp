@@ -108,6 +108,16 @@ class MinSpec:
 
 
 @dataclass
+class MonthlyFee:
+    """A fee charged each calendar month unless the card is used enough."""
+
+    amount: float
+    waive_txns: int = 0  # waived with at least this many transactions...
+    waive_spend: float = 0.0  # ...or at least this much spend in the calendar month
+    free_months: int = 0  # waived automatically for this many months after approval
+
+
+@dataclass
 class Clause:
     mccs: CodeSet | None = None
     exclude_mccs: CodeSet | None = None
@@ -175,6 +185,8 @@ class CardTerms:
     confidence: str
     raw: dict[str, Any]
     overridden: bool = False
+    card_type: str = "credit"  # credit | debit (no statement to pay, no annual fee)
+    monthly_fee: MonthlyFee | None = None
 
     @property
     def unit(self) -> str:
@@ -189,17 +201,24 @@ class CardTerms:
     def is_excluded(self, mcc: str) -> bool:
         return bool(mcc) and mcc in self.exclusions
 
+    def candidates(self, p: PurchaseLike, selections: Iterable[str] = ()) -> list[BonusRule]:
+        """Every bonus rule that matches, in catalog order (empty if the MCC is excluded).
+
+        The first one whose minimum spend is met applies, so a card with spend
+        tiers lists its top tier first and the lower tiers after it.
+        """
+        if self.is_excluded(p.mcc):
+            return []
+        chosen = set(selections or ())
+        return [r for r in self.bonuses
+                if not (r.requires_selection and r.requires_selection not in chosen) and r.matches(p)]
+
     def classify(self, p: PurchaseLike, selections: Iterable[str] = ()) -> tuple[str, BonusRule | None]:
-        """Return ("excluded"|"bonus"|"base", rule)."""
+        """Return ("excluded"|"bonus"|"base", first matching rule)."""
         if self.is_excluded(p.mcc):
             return "excluded", None
-        chosen = set(selections or ())
-        for rule in self.bonuses:
-            if rule.requires_selection and rule.requires_selection not in chosen:
-                continue
-            if rule.matches(p):
-                return "bonus", rule
-        return "base", None
+        cands = self.candidates(p, selections)
+        return ("bonus", cands[0]) if cands else ("base", None)
 
     def base_rate_for(self, p: PurchaseLike) -> float:
         if p.foreign_currency and self.fcy_base_rate is not None:
@@ -264,6 +283,17 @@ def _parse_min(raw: dict[str, Any] | None) -> MinSpec | None:
     return spec
 
 
+def _parse_monthly_fee(raw: dict[str, Any] | None) -> MonthlyFee | None:
+    if not raw:
+        return None
+    return MonthlyFee(
+        amount=float(raw["amount"]),
+        waive_txns=int(raw.get("waive_txns", 0) or 0),
+        waive_spend=float(raw.get("waive_spend", 0) or 0),
+        free_months=int(raw.get("free_months", 0) or 0),
+    )
+
+
 def parse_card(card_id: str, raw: dict[str, Any], sets: dict[str, list[str]]) -> CardTerms:
     base = raw.get("base") or {}
     bonuses = []
@@ -287,6 +317,9 @@ def parse_card(card_id: str, raw: dict[str, Any], sets: dict[str, list[str]]) ->
     basis = raw.get("window_basis", "posting_date")
     if basis not in ("posting_date", "transaction_date"):
         raise ValueError(f"{card_id}: window_basis must be posting_date or transaction_date")
+    card_type = raw.get("card_type", "credit") or "credit"
+    if card_type not in ("credit", "debit"):
+        raise ValueError(f"{card_id}: card_type must be credit or debit")
     return CardTerms(
         id=card_id,
         name=raw.get("name", card_id),
@@ -312,6 +345,8 @@ def parse_card(card_id: str, raw: dict[str, Any], sets: dict[str, list[str]]) ->
         last_verified=lv,
         confidence=raw.get("confidence", "low"),
         raw=raw,
+        card_type=card_type,
+        monthly_fee=_parse_monthly_fee(raw.get("monthly_fee")),
     )
 
 

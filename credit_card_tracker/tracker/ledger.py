@@ -68,6 +68,7 @@ class TxnResult:
     provisional: bool = False
     window_risk: bool = False
     note: str = ""
+    candidates: list[BonusRule] = field(default_factory=list)  # matching rules, top tier first
 
 
 @dataclass
@@ -128,10 +129,15 @@ class CardLedger:
 
         self._card_min_specs: list[MinSpec] = []
         seen = set()
+        amounts: dict[str, set[float]] = {}
         for spec in [terms.min_spend] + [r.min_spend for r in terms.bonuses if r.min_spend]:
-            if spec and (spec is terms.min_spend or spec.scope == "card") and spec.period not in seen:
-                seen.add(spec.period)
-                self._card_min_specs.append(spec)
+            if spec and (spec is terms.min_spend or spec.scope == "card"):
+                amounts.setdefault(spec.period, set()).add(spec.amount)
+                if spec.period not in seen:
+                    seen.add(spec.period)
+                    self._card_min_specs.append(spec)
+        # periods with more than one card-wide minimum = spend tiers (e.g. S$800 / S$1,600)
+        self._tiered_periods = {k for k, v in amounts.items() if len(v) > 1}
 
     # ---- windows -----------------------------------------------------------
     def period(self, kind: str, d: date) -> Period:
@@ -171,13 +177,16 @@ class CardLedger:
         return list(dict.fromkeys(("statement_month", "calendar_month", self.card.custom_period or "statement_month")))
 
     # ---- minimum spend ---------------------------------------------------
-    def _min_keys(self, status: str, rule: BonusRule | None, basis: date) -> list[tuple[str, str, str]]:
+    def _min_keys(self, status: str, rules: list[BonusRule], basis: date) -> list[tuple[str, str, str]]:
         if status == "excluded":
             return []
         keys = [("card", s.period, self.period(s.period, basis).key) for s in self._card_min_specs]
-        if rule and rule.min_spend and rule.min_spend.scope in ("rule", "group"):
-            spec = rule.min_spend
-            keys.append((rule.group, spec.period, self.period(spec.period, basis).key))
+        for rule in rules:
+            if rule.min_spend and rule.min_spend.scope in ("rule", "group"):
+                spec = rule.min_spend
+                key = (rule.group, spec.period, self.period(spec.period, basis).key)
+                if key not in keys:
+                    keys.append(key)
         return keys
 
     def _specs_for(self, rule: BonusRule) -> list[tuple[str, MinSpec]]:
@@ -194,7 +203,12 @@ class CardLedger:
         for scope, spec in self._specs_for(rule):
             p = self.period(spec.period, basis)
             cur = self.min_totals.get((scope, spec.period, p.key), 0.0)
-            label = "Card minimum spend" if scope == "card" else f"Minimum for {rule.label}"
+            if scope != "card":
+                label = f"Minimum for {rule.label}"
+            elif spec.period in self._tiered_periods:
+                label = f"Card minimum spend (S${spec.amount:,.0f} tier)"
+            else:
+                label = "Card minimum spend"
             out.append(MinStatus(label, p, spec.amount, cur, cur + extra if extra else None))
         return out
 
@@ -214,10 +228,11 @@ class CardLedger:
             basis, late = self._basis(t.txn_date, posting)
             status, rule = self.terms.classify(t, self.selections)
             res = TxnResult(t, posting, basis, late, status, rule)
+            res.candidates = self.terms.candidates(t, self.selections)
             for k in set(self._window_kinds()):
                 if self.period(k, basis).key != self.period(k, late).key:
                     res.window_risk = True
-            for key in self._min_keys(status, rule, basis):
+            for key in self._min_keys(status, res.candidates, basis):
                 self.min_totals[key] = self.min_totals.get(key, 0.0) + t.amount
             for kind in self._spend_kinds():
                 pk = (kind, self.period(kind, basis).key)
@@ -242,14 +257,17 @@ class CardLedger:
             r.base_spend = t.amount
             r.reward = terms.earn(t.amount, base_rate)
             return
-        rule = r.rule
-        if not self._min_met(rule, r.basis):
+        cands = r.candidates or [r.rule]
+        rule = next((c for c in cands if self._min_met(c, r.basis)), None)
+        if rule is None:  # no tier qualifies; report the lowest (the nearest to reach)
+            r.rule = cands[-1]
             r.status = "bonus_min_unmet"
             r.base_spend = t.amount
             r.reward = terms.earn(t.amount, base_rate)
-            r.provisional = self._period_open(rule, r.basis)
+            r.provisional = self._period_open(r.rule, r.basis)
             r.note = "Minimum spend not met for this window"
             return
+        r.rule = rule
         r.provisional = self._period_open(rule, r.basis)
         bonus_spend, reward = self._capped(rule, t.amount, base_rate, r.basis, commit=True)
         r.bonus_spend, r.base_spend, r.reward = bonus_spend, t.amount - bonus_spend, reward
@@ -295,6 +313,11 @@ class CardLedger:
         p = self.period(rule.cap.period, d)
         return p, self.cap_used.get((rule.cap.group, p.key), 0.0), rule.cap.amount
 
+    def usage(self, period: Period) -> tuple[int, float]:
+        """(purchases, net spend) in ``period`` that are not excluded from rewards."""
+        rs = [r for r in self.results if r.status != "excluded" and period.contains(r.basis)]
+        return sum(1 for r in rs if r.txn.amount > 0), sum(r.txn.amount for r in rs)
+
     def total_reward(self, start: date | None = None, end: date | None = None) -> float:
         return sum(
             r.reward
@@ -313,6 +336,7 @@ class CardLedger:
         base_rate = terms.base_rate_for(p)
         warnings: list[str] = []
         good: list[str] = []
+        info: list[str] = []
         mins: list[MinStatus] = []
         cap_limit = cap_headroom = None
         rate_applied = base_rate
@@ -324,17 +348,34 @@ class CardLedger:
         elif status == "base" or rule is None:
             reward = potential = terms.earn(p.amount, base_rate)
         else:
-            mins = self.min_statuses(rule, basis, extra=p.amount)
+            cands = terms.candidates(p, self.selections)
+            chosen = None
+            for cand in cands:
+                ms = self.min_statuses(cand, basis, extra=p.amount)
+                if all((m.current if m.after is None else m.after) >= m.required - EPS for m in ms):
+                    chosen, mins = cand, ms
+                    break
+            rule = chosen or cands[-1]
+            if chosen is None:
+                mins = self.min_statuses(rule, basis, extra=p.amount)
             if rule.cap:
                 _, used, limit = self.cap_status(rule, basis)  # type: ignore[misc]
                 cap_limit = limit
                 cap_headroom = max(limit - used, 0.0)
             bonus_spend, bonus_reward = self._capped(rule, p.amount, base_rate, basis, commit=False)
-            if all((m.current if m.after is None else m.after) >= m.required - EPS for m in mins):
+            if chosen is not None:
                 status = "bonus"
                 reward = potential = bonus_reward
                 rate_applied = rule.rate
                 good.append(f"Earns {terms.rate_label(rule.rate)}: {rule.label}.")
+                top = cands[0]
+                if top is not rule:  # a lower spend tier applies; say what the next one needs
+                    potential = self._capped(top, p.amount, base_rate, basis, commit=False)[1]
+                    short = next((m for m in self.min_statuses(top, basis, extra=p.amount)
+                                  if m.shortfall_after > EPS), None)
+                    if short and top.rate > rule.rate + EPS:
+                        info.append(f"S${short.shortfall_after:,.2f} more card spend by {short.period.end:%d %b} "
+                                    f"lifts this to {terms.rate_label(top.rate)} ({top.label}).")
             else:
                 status = "bonus_min_unmet"
                 reward = terms.earn(p.amount, base_rate)
@@ -357,7 +398,6 @@ class CardLedger:
                         "the rest earns the base rate."
                     )
 
-        info: list[str] = []
         current = self.period(kind, txn_date)
         if window.key != current.key:
             info.append(
@@ -436,14 +476,14 @@ class CardLedger:
         """
         ev = self.evaluate(p, txn_date)
         basis = ev.basis
-        status, rule = self.terms.classify(p, self.selections)
-        for key in self._min_keys(status, rule, basis):
+        status, _ = self.terms.classify(p, self.selections)
+        for key in self._min_keys(status, self.terms.candidates(p, self.selections), basis):
             self.min_totals[key] = self.min_totals.get(key, 0.0) + p.amount
         for kind in self._spend_kinds():
             pk = (kind, self.period(kind, basis).key)
             self.spend_by_period[pk] = self.spend_by_period.get(pk, 0.0) + p.amount
-        if ev.status == "bonus" and rule is not None:
-            self._capped(rule, p.amount, self.terms.base_rate_for(p), basis, commit=True)
+        if ev.status == "bonus" and ev.rule is not None:
+            self._capped(ev.rule, p.amount, self.terms.base_rate_for(p), basis, commit=True)
         return ev
 
     def _last_safe_day(self, window: Period, p: Purchase) -> date | None:
