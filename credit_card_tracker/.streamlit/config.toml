@@ -1,0 +1,12 @@
+[theme]
+primaryColor = "#257de0"
+
+[server]
+headless = true
+
+[client]
+# hides the developer-only Deploy button and menu items
+toolbarMode = "viewer"
+
+[browser]
+gatherUsageStats = false

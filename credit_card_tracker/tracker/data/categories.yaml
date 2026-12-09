@@ -1,0 +1,20 @@
+# Budget categories, derived from the MCC. First matching entry wins.
+# Edit freely - category names here are what you budget against.
+categories:
+  - {name: Dining, mccs: ["5811-5814", "5462"]}
+  - {name: Groceries, mccs: ["5411", "5422", "5441", "5451", "5499"]}
+  - {name: Petrol, mccs: ["5541", "5542", "5552"]}
+  - {name: Transport, mccs: ["4111", "4112", "4121", "4131", "4789", "7523", "7542", "4784"]}
+  - {name: Travel, mccs: ["3000-3999", "4411", "4511", "4722", "7011", "7012", "7512", "7513"]}
+  - {name: Bills & Utilities, mccs: ["4812", "4814", "4816", "4899", "4900"]}
+  - {name: Health, mccs: ["5912", "5975", "5976", "8011-8099", "8041-8049", "0742"]}
+  - {name: Insurance, mccs: ["5960", "6300"]}
+  - {name: Education, mccs: ["8211-8299", "8351", "5942", "5943"]}
+  - {name: Entertainment, mccs: ["5815-5818", "7832", "7841", "7911-7999"]}
+  - {name: Personal care, mccs: ["5977", "7230", "7297", "7298"]}
+  - {name: Home, mccs: ["5200", "5211", "5231", "5251", "5261", "5712-5722", "1520-1799", "7349"]}
+  - {name: Shopping, mccs: ["5262", "5300-5399", "5600-5699", "5732-5735", "5940-5949", "5999", "5948"]}
+  - {name: Government & Tax, mccs: ["9211-9405"]}
+  - {name: Charity & Religious, mccs: ["8398", "8661"]}
+  - {name: Financial, mccs: ["4829", "6010-6012", "6050-6051", "6211", "6529-6540"]}
+default: Other

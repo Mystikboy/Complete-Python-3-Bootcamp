@@ -1,0 +1,9 @@
+streamlit>=1.68
+pandas>=2.0
+pyyaml>=6.0
+holidays>=0.50
+requests>=2.31
+# Optional: OneDrive direct (Microsoft Graph) backend for hosted use
+msal>=1.28
+# Optional: "Ask Claude" MCC lookups with web search
+anthropic>=2.0

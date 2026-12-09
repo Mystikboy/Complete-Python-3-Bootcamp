@@ -1,0 +1,91 @@
+# Curated merchant -> MCC hints (Singapore). These are the codes merchants
+# USUALLY post with. A merchant can change acquirer or use different MCCs per
+# outlet, so treat anything below "high" as a hint and confirm it once on your
+# statement / bank app / HeyMax's MCC checker. Confirmed codes you save in the
+# app are stored in the shared data folder and always win over this file.
+#
+# patterns: lower-case text that appears in the merchant name (first match wins,
+#           so specific entries come before generic ones)
+# alternates: other MCCs the merchant has been seen with
+
+merchants:
+  - {name: GrabPay wallet top-up, patterns: ["grabpay top", "grab top up", "grabpay wallet"], mcc: "6540", confidence: high, note: Top-ups earn nothing on most cards}
+  - {name: GrabFood, patterns: ["grabfood", "grab food"], mcc: "5814", alternates: ["5812"], confidence: medium}
+  - {name: GrabMart, patterns: ["grabmart", "grab mart"], mcc: "5499", alternates: ["5411"], confidence: low}
+  - {name: Grab rides, patterns: ["grab", "grabcar", "grab taxi"], mcc: "4121", confidence: high}
+  - {name: Gojek, patterns: ["gojek"], mcc: "4121", confidence: high}
+  - {name: TADA / Ryde / CDG Zig, patterns: ["tada", "ryde", "cdg zig", "comfortdelgro", "comfort delgro", "citycab"], mcc: "4121", confidence: high}
+  - {name: SimplyGo (bus & MRT), patterns: ["simplygo", "transitlink", "bus/mrt", "smrt", "sbs transit"], mcc: "4111", confidence: high}
+  - {name: foodpanda, patterns: ["foodpanda"], mcc: "5814", alternates: ["5812"], confidence: medium}
+  - {name: Deliveroo, patterns: ["deliveroo"], mcc: "5814", alternates: ["5812"], confidence: medium}
+  - {name: McDonald's, patterns: ["mcdonald"], mcc: "5814", confidence: high}
+  - {name: KFC, patterns: ["kfc"], mcc: "5814", confidence: high}
+  - {name: Burger King, patterns: ["burger king"], mcc: "5814", confidence: high}
+  - {name: Starbucks, patterns: ["starbucks"], mcc: "5814", confidence: high}
+  - {name: Subway, patterns: ["subway"], mcc: "5814", confidence: medium}
+  - {name: Toast Box / Ya Kun / Kopitiam, patterns: ["toast box", "ya kun", "kopitiam"], mcc: "5814", alternates: ["5812"], confidence: medium}
+  - {name: NTUC FairPrice, patterns: ["fairprice", "ntuc fp", "fair price"], mcc: "5411", confidence: high}
+  - {name: Cold Storage, patterns: ["cold storage", "cs fresh"], mcc: "5411", confidence: high}
+  - {name: Giant, patterns: ["giant hyper", "giant super", "giant "], mcc: "5411", confidence: high}
+  - {name: Sheng Siong, patterns: ["sheng siong"], mcc: "5411", confidence: high}
+  - {name: RedMart, patterns: ["redmart"], mcc: "5411", alternates: ["5262", "5311"], confidence: low}
+  - {name: Don Don Donki, patterns: ["donki", "don don"], mcc: "5411", alternates: ["5331"], confidence: low}
+  - {name: 7-Eleven, patterns: ["7-eleven", "7 eleven", "seven eleven"], mcc: "5499", confidence: medium}
+  - {name: Cheers, patterns: ["cheers"], mcc: "5499", confidence: medium}
+  - {name: Shell, patterns: ["shell"], mcc: "5541", alternates: ["5542"], confidence: high}
+  - {name: Esso, patterns: ["esso"], mcc: "5541", alternates: ["5542"], confidence: high}
+  - {name: Caltex, patterns: ["caltex"], mcc: "5541", alternates: ["5542"], confidence: high}
+  - {name: SPC, patterns: ["spc "], mcc: "5541", alternates: ["5542"], confidence: high}
+  - {name: Sinopec, patterns: ["sinopec"], mcc: "5541", alternates: ["5542"], confidence: high}
+  - {name: Shopee, patterns: ["shopee"], mcc: "5262", alternates: ["5311", "5399"], confidence: low, note: Check a recent Shopee charge in your bank app}
+  - {name: Lazada, patterns: ["lazada"], mcc: "5262", alternates: ["5311", "5399"], confidence: low}
+  - {name: Taobao, patterns: ["taobao", "alibaba"], mcc: "5262", alternates: ["5311", "5399"], confidence: low}
+  - {name: Qoo10, patterns: ["qoo10"], mcc: "5262", alternates: ["5311"], confidence: low}
+  - {name: Amazon, patterns: ["amazon", "amzn"], mcc: "5999", alternates: ["5942", "5311", "5262"], confidence: low}
+  - {name: Zalora, patterns: ["zalora"], mcc: "5651", alternates: ["5691"], confidence: low}
+  - {name: Uniqlo, patterns: ["uniqlo"], mcc: "5651", confidence: high}
+  - {name: H&M, patterns: ["h&m", "h & m", "hennes"], mcc: "5651", confidence: high}
+  - {name: Zara, patterns: ["zara"], mcc: "5651", alternates: ["5621", "5699"], confidence: medium}
+  - {name: Cotton On, patterns: ["cotton on"], mcc: "5651", confidence: medium}
+  - {name: Love Bonito, patterns: ["love bonito"], mcc: "5621", confidence: medium}
+  - {name: Charles & Keith / Pedro, patterns: ["charles & keith", "charles and keith", "pedro"], mcc: "5661", alternates: ["5948"], confidence: medium}
+  - {name: Sephora, patterns: ["sephora"], mcc: "5977", confidence: high}
+  - {name: Guardian, patterns: ["guardian"], mcc: "5912", confidence: high}
+  - {name: Watsons, patterns: ["watsons"], mcc: "5912", confidence: high}
+  - {name: Unity pharmacy, patterns: ["unity"], mcc: "5912", confidence: medium}
+  - {name: Courts, patterns: ["courts"], mcc: "5722", alternates: ["5732"], confidence: medium}
+  - {name: Harvey Norman, patterns: ["harvey norman"], mcc: "5732", alternates: ["5722"], confidence: medium}
+  - {name: Challenger, patterns: ["challenger"], mcc: "5732", confidence: high}
+  - {name: Best Denki / Gain City, patterns: ["best denki", "gain city"], mcc: "5732", confidence: medium}
+  - {name: Apple Store (retail), patterns: ["apple store", "apple orchard", "apple jewel", "apple marina"], mcc: "5732", confidence: high}
+  - {name: Apple App Store / iCloud, patterns: ["apple.com/bill", "apple.com bill", "itunes"], mcc: "5818", alternates: ["5735"], confidence: medium}
+  - {name: Google Play / Google One, patterns: ["google play", "google *", "google one"], mcc: "5818", alternates: ["5815"], confidence: medium}
+  - {name: Netflix, patterns: ["netflix"], mcc: "4899", alternates: ["5815"], confidence: medium}
+  - {name: Spotify, patterns: ["spotify"], mcc: "5815", alternates: ["4899", "5735"], confidence: low}
+  - {name: Disney+, patterns: ["disney plus", "disney+", "disneyplus"], mcc: "4899", alternates: ["5815"], confidence: low}
+  - {name: IKEA, patterns: ["ikea"], mcc: "5712", confidence: high}
+  - {name: Popular / Kinokuniya, patterns: ["popular book", "kinokuniya"], mcc: "5942", confidence: high}
+  - {name: Decathlon, patterns: ["decathlon"], mcc: "5941", confidence: high}
+  - {name: Pet Lovers Centre, patterns: ["pet lovers"], mcc: "5995", confidence: medium}
+  - {name: Golden Village / Shaw / Cathay cinemas, patterns: ["golden village", "gv ", "shaw theatres", "cathay cineplex"], mcc: "7832", confidence: high}
+  - {name: Singtel, patterns: ["singtel"], mcc: "4814", confidence: high}
+  - {name: StarHub, patterns: ["starhub"], mcc: "4814", confidence: high}
+  - {name: M1, patterns: ["m1 limited", "m1 ltd", "m1 "], mcc: "4814", confidence: high}
+  - {name: Circles.Life / MyRepublic / SIMBA, patterns: ["circles.life", "circles life", "myrepublic", "simba"], mcc: "4814", confidence: medium}
+  - {name: SP Group (utilities), patterns: ["sp services", "sp group", "sp digital"], mcc: "4900", confidence: high}
+  - {name: IRAS (tax), patterns: ["iras"], mcc: "9311", confidence: high}
+  - {name: HDB, patterns: ["hdb", "housing & development"], mcc: "9399", confidence: medium}
+  - {name: LTA / ICA / government e-services, patterns: ["lta ", "land transport", "ica ", "gov.sg"], mcc: "9399", confidence: medium}
+  - {name: Town council, patterns: ["town council"], mcc: "9399", alternates: ["6513"], confidence: medium}
+  - {name: Insurers (AIA, Prudential, Great Eastern, Income...), patterns: ["aia ", "prudential", "great eastern", "income insurance", "ntuc income", "manulife", "singlife", "fwd ", "tokio marine", "aviva"], mcc: "6300", alternates: ["5960"], confidence: high}
+  - {name: Hospitals, patterns: ["mount elizabeth", "gleneagles", "raffles hospital", "parkway", "mount alvernia", "thomson medical", "ktph", "sgh "], mcc: "8062", confidence: medium}
+  - {name: Agoda, patterns: ["agoda"], mcc: "4722", confidence: high}
+  - {name: Booking.com, patterns: ["booking.com", "bkg*"], mcc: "4722", confidence: high}
+  - {name: Expedia, patterns: ["expedia"], mcc: "4722", confidence: high}
+  - {name: Trip.com, patterns: ["trip.com", "ctrip"], mcc: "4722", confidence: high}
+  - {name: Klook / KKday, patterns: ["klook", "kkday"], mcc: "4722", confidence: high}
+  - {name: Airbnb, patterns: ["airbnb"], mcc: "7011", alternates: ["4722"], confidence: low}
+  - {name: Car park / Parking.sg, patterns: ["parking.sg", "car park", "carpark", "ura parking"], mcc: "7523", confidence: medium}
+  - {name: YouTrip / Revolut top-up, patterns: ["youtrip", "revolut"], mcc: "6540", alternates: ["4829"], confidence: medium}
+  - {name: Wise transfer, patterns: ["wise.com", "transferwise", "wise "], mcc: "4829", confidence: medium}
+  - {name: Gyms, patterns: ["fitness first", "anytime fitness", "activesg", "virgin active", "true fitness"], mcc: "7997", confidence: medium}
